@@ -1,0 +1,114 @@
+{
+  "datos": {
+    "lado_imagen_entrada_px": 224,
+    "clases": [
+      "conduccion_segura",
+      "giro",
+      "escribir_en_telefono",
+      "hablar_por_telefono",
+      "otros_comportamientos_riesgosos"
+    ]
+  },
+  "particion": {
+    "fracciones": {
+      "entrenamiento": 0.7,
+      "validacion": 0.15,
+      "prueba": 0.15
+    },
+    "semilla_particion": 2026,
+    "distancia_maxima_dentro_de_grupo_escena": 0.2,
+    "similitud_coseno_casi_duplicado": 0.97,
+    "distancia_hamming_phash_casi_duplicado": -1,
+    "error_cuadratico_pixeles_mismo_grupo": 0.008,
+    "distancia_hamming_dhash_alarma": 6,
+    "error_cuadratico_pixeles_alarma": 0.002
+  },
+  "modelo_referencia": {
+    "rejilla_inverso_regularizacion_c": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ]
+  },
+  "red_desde_cero": {
+    "canales_por_bloque": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "convoluciones_por_bloque": 2,
+    "tasa_dropout": 0.3,
+    "decaimiento_pesos_l2": 0.0005,
+    "optimizador": "adamw",
+    "tasa_aprendizaje": 0.002,
+    "tamano_lote": 64,
+    "epocas_maximas": 40,
+    "paciencia_parada_temprana": 8,
+    "suavizado_etiquetas": 0.05,
+    "aumento_datos": {
+      "rotacion_maxima_grados": 12,
+      "escala_minima_recorte": 0.75,
+      "probabilidad_reflejo_horizontal": 0.0,
+      "intensidad_color": 0.25
+    }
+  },
+  "red_transferencia": {
+    "arquitectura_preentrenada": "efficientnet_b0",
+    "capas_descongeladas": "todas",
+    "tasa_dropout": 0.3,
+    "decaimiento_pesos_l2": 0.0001,
+    "optimizador": "adamw",
+    "tasa_aprendizaje": 0.0005,
+    "factor_tasa_aprendizaje_base": 0.1,
+    "tamano_lote": 32,
+    "epocas_maximas": 15,
+    "paciencia_parada_temprana": 4,
+    "suavizado_etiquetas": 0.05,
+    "aumento_datos": {
+      "rotacion_maxima_grados": 12,
+      "escala_minima_recorte": 0.75,
+      "probabilidad_reflejo_horizontal": 0.0,
+      "intensidad_color": 0.25
+    }
+  },
+  "busqueda_hiperparametros": {
+    "metodo": "aleatoria",
+    "numero_configuraciones_desde_cero": 8,
+    "numero_configuraciones_transferencia": 8,
+    "semilla_busqueda": 2026
+  },
+  "corridas_independientes": {
+    "numero_semillas": 30,
+    "semilla_base": 1000
+  },
+  "modo_demostracion": {
+    "numero_configuraciones_por_familia": 1,
+    "numero_semillas": 1,
+    "epocas_maximas": 2,
+    "fraccion_datos_entrenamiento": 0.3
+  },
+  "alertas": {
+    "clases_sin_alerta": [
+      "conduccion_segura",
+      "giro"
+    ],
+    "umbral_probabilidad_alerta": 0.5,
+    "umbrales_evaluados": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "costo_relativo_distraccion_no_detectada": 5.0
+  }
+}

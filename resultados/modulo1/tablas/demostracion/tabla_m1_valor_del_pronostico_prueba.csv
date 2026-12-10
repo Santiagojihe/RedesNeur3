@@ -1,0 +1,11 @@
+modelo,base_de_planeacion,columna,pasajeros_sin_atender,porcentaje_pasajeros_sin_atender,vehiculos_dia_sobrantes,vehiculos_dia_faltantes,vehiculos_dia_planificados,costo_total_cop
+red_perceptron_multicapa,puntual (media),pasajeros_pronosticados,52940.0,1.6528832728462564,6616.0,4112.0,54761.0,3639100000.0
+red_perceptron_multicapa,P50,cuantil_0.50,77319.0,2.4140400788288567,5495.0,5041.0,52711.0,3856225000.0
+red_perceptron_multicapa,P75,cuantil_0.75,21935.0,0.6848506722682779,10538.0,2488.0,60307.0,4236675000.0
+red_perceptron_multicapa,P90,cuantil_0.90,7333.0,0.22894962296527385,16405.0,1041.0,67621.0,5925075000.0
+red_perceptron_multicapa,P95,cuantil_0.95,4984.0,0.1556095623699611,21325.0,454.0,73128.0,7588350000.0
+regresion_poisson_rezagos_calendario,puntual (media),pasajeros_pronosticados,67181.0,2.097513244297022,6778.0,4900.0,54135.0,4051825000.0
+regresion_poisson_rezagos_calendario,P50,cuantil_0.50,114898.0,3.587324939242334,4835.0,6723.0,50369.0,4564700000.0
+regresion_poisson_rezagos_calendario,P75,cuantil_0.75,46403.0,1.4487862204360564,8365.0,3865.0,56757.0,4087825000.0
+regresion_poisson_rezagos_calendario,P90,cuantil_0.90,21372.0,0.6672727863103549,12759.0,2086.0,62930.0,4999950000.0
+regresion_poisson_rezagos_calendario,P95,cuantil_0.95,13847.0,0.4323285734624501,16687.0,1284.0,67660.0,6186625000.0

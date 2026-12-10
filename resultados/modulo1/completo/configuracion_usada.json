@@ -1,0 +1,189 @@
+{
+  "datos": {
+    "rutas_analizadas": [
+      {
+        "identificador_ruta": "VILLAVICENCIO-BOGOTA",
+        "codigo_divipola_origen": "50001",
+        "codigo_divipola_destino": "11001",
+        "corredor": "VILLAVICENCIO_BOGOTA"
+      },
+      {
+        "identificador_ruta": "BOGOTA-VILLAVICENCIO",
+        "codigo_divipola_origen": "11001",
+        "codigo_divipola_destino": "50001",
+        "corredor": "VILLAVICENCIO_BOGOTA"
+      },
+      {
+        "identificador_ruta": "PEREIRA-ARMENIA",
+        "codigo_divipola_origen": "66001",
+        "codigo_divipola_destino": "63001",
+        "corredor": "PEREIRA_ARMENIA"
+      },
+      {
+        "identificador_ruta": "ARMENIA-PEREIRA",
+        "codigo_divipola_origen": "63001",
+        "codigo_divipola_destino": "66001",
+        "corredor": "PEREIRA_ARMENIA"
+      },
+      {
+        "identificador_ruta": "PASTO-IPIALES",
+        "codigo_divipola_origen": "52001",
+        "codigo_divipola_destino": "52356",
+        "corredor": "PASTO_IPIALES"
+      },
+      {
+        "identificador_ruta": "IPIALES-PASTO",
+        "codigo_divipola_origen": "52356",
+        "codigo_divipola_destino": "52001",
+        "corredor": "PASTO_IPIALES"
+      },
+      {
+        "identificador_ruta": "CALI-BOGOTA",
+        "codigo_divipola_origen": "76001",
+        "codigo_divipola_destino": "11001",
+        "corredor": "CALI_BOGOTA"
+      },
+      {
+        "identificador_ruta": "BOGOTA-CALI",
+        "codigo_divipola_origen": "11001",
+        "codigo_divipola_destino": "76001",
+        "corredor": "CALI_BOGOTA"
+      }
+    ],
+    "tipo_despacho_objetivo": "ORIGEN",
+    "fecha_inicio_series": "2021-01-01",
+    "fecha_fin_series": "2026-03-30",
+    "periodos_excluidos_de_la_perdida": [
+      {
+        "inicio": "2021-04-28",
+        "fin": "2021-06-30",
+        "motivo": "Paro Nacional 2021 - bloqueos de vías"
+      }
+    ],
+    "deteccion_anomalias": {
+      "ventana_mediana_movil_dias": 28,
+      "fraccion_minima_de_la_mediana": 0.25,
+      "multiplo_maximo_de_la_mediana": 4.0,
+      "dias_para_aceptar_cambio_de_nivel": 56
+    }
+  },
+  "particiones_temporales": {
+    "fin_entrenamiento": "2025-06-30",
+    "inicio_validacion": "2025-07-01",
+    "fin_validacion": "2025-11-29",
+    "inicio_prueba": "2026-01-01",
+    "fin_prueba": "2026-03-30",
+    "horizonte_pronostico_dias": 30,
+    "paso_entre_origenes_validacion_dias": 1,
+    "paso_entre_origenes_prueba_dias": 7,
+    "dias_minimos_de_historia_para_entrenar": 120
+  },
+  "cuantiles_estimados": [
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "cuantil_alto_principal": 0.9,
+  "red_mlp": {
+    "longitud_ventana_rezagos_dias": 56,
+    "capas_ocultas": [
+      256,
+      128
+    ],
+    "funcion_activacion": "relu",
+    "tasa_dropout": 0.2,
+    "decaimiento_pesos_l2": 0.0001,
+    "optimizador": "adamw",
+    "tasa_aprendizaje": 0.001,
+    "tamano_lote": 128,
+    "epocas_maximas": 150,
+    "paciencia_parada_temprana": 15,
+    "peso_perdida_cuantilica": 1.0
+  },
+  "red_secuencial": {
+    "tipo_celda_recurrente": "lstm",
+    "longitud_ventana_rezagos_dias": 56,
+    "unidades_ocultas_recurrentes": 64,
+    "numero_capas_recurrentes": 1,
+    "capas_ocultas_cabeza": [
+      128
+    ],
+    "funcion_activacion": "relu",
+    "tasa_dropout": 0.2,
+    "decaimiento_pesos_l2": 0.0001,
+    "optimizador": "adamw",
+    "tasa_aprendizaje": 0.001,
+    "tamano_lote": 128,
+    "epocas_maximas": 150,
+    "paciencia_parada_temprana": 15,
+    "peso_perdida_cuantilica": 1.0
+  },
+  "busqueda_hiperparametros": {
+    "metodo": "aleatoria",
+    "numero_configuraciones_por_familia": 24,
+    "semilla_busqueda": 2026
+  },
+  "corridas_independientes": {
+    "numero_semillas": 30,
+    "semilla_base": 1000
+  },
+  "modo_demostracion": {
+    "numero_configuraciones_por_familia": 2,
+    "numero_semillas": 2,
+    "epocas_maximas": 15
+  },
+  "operacion": {
+    "ocupacion_objetivo": 0.85,
+    "capacidad_sillas_por_clase_vehiculo": {
+      "BUS": 40,
+      "BUSETA": 25,
+      "MICROBUS": 16,
+      "CAMIONETA": 12,
+      "CAMPERO": 7,
+      "AUTOMOVIL": 4
+    },
+    "clase_vehiculo_por_corredor": {
+      "VILLAVICENCIO_BOGOTA": "auto",
+      "PEREIRA_ARMENIA": "auto",
+      "PASTO_IPIALES": "auto",
+      "CALI_BOGOTA": "auto"
+    },
+    "duracion_viaje_un_sentido_horas": {
+      "VILLAVICENCIO_BOGOTA": 3.0,
+      "PEREIRA_ARMENIA": 1.0,
+      "PASTO_IPIALES": 2.0,
+      "CALI_BOGOTA": 10.0
+    },
+    "tiempo_en_terminal_por_llegada_horas": 0.5,
+    "horas_operacion_vehiculo_por_dia": 18,
+    "fraccion_flota_de_reserva": 0.1,
+    "conductores": {
+      "jornada_maxima_semanal_horas": 42,
+      "dias_laborables_por_semana": 6,
+      "fraccion_jornada_en_conduccion": 0.8,
+      "tasa_ausentismo": 0.08,
+      "umbral_horas_recorrido_segundo_conductor": 8
+    },
+    "costos": {
+      "margen_perdido_por_pasajero_no_atendido": 25000,
+      "costo_vehiculo_dia_ocioso": 350000
+    },
+    "analisis_sensibilidad": {
+      "variaciones_relativas_demanda": [
+        -0.2,
+        -0.1,
+        0.0,
+        0.1,
+        0.2
+      ],
+      "variaciones_relativas_parametros": [
+        -0.2,
+        -0.1,
+        0.0,
+        0.1,
+        0.2
+      ]
+    }
+  }
+}

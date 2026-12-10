@@ -1,0 +1,10 @@
+familia,inverso_regularizacion_c,f1_macro_validacion,indice_configuracion,perdida_validacion,mejor_epoca,segundos_entrenamiento,numero_parametros_entrenables,hiperparametros_json
+regresion_logistica,0.01,0.5204912769618496,,,,,,
+regresion_logistica,0.03,0.5260653440466989,,,,,,
+regresion_logistica,0.1,0.5282070936309895,,,,,,
+regresion_logistica,0.3,0.5264458733264996,,,,,,
+regresion_logistica,1.0,0.5126128937621945,,,,,,
+regresion_logistica,3.0,0.4944801588600944,,,,,,
+regresion_logistica,10.0,0.4850318186168897,,,,,,
+desde_cero,,0.19744152671459006,0.0,1.6189157689512954,2.0,7.6613969,1174501.0,"{""canales_por_bloque"": [32, 64, 128, 256], ""convoluciones_por_bloque"": 2, ""tasa_dropout"": 0.3, ""decaimiento_pesos_l2"": 0.0005, ""optimizador"": ""adamw"", ""tasa_aprendizaje"": 0.002, ""tamano_lote"": 64, ""epocas_maximas"": 2, ""paciencia_parada_temprana"": 8, ""suavizado_etiquetas"": 0.05, ""aumento_datos"": {""rotacion_maxima_grados"": 12, ""escala_minima_recorte"": 0.75, ""probabilidad_reflejo_horizontal"": 0.0, ""intensidad_color"": 0.25}}"
+transferencia,,0.4130748431545868,0.0,1.44296150056741,2.0,10.454326800000217,4013953.0,"{""arquitectura_preentrenada"": ""efficientnet_b0"", ""capas_descongeladas"": ""todas"", ""tasa_dropout"": 0.3, ""decaimiento_pesos_l2"": 0.0001, ""optimizador"": ""adamw"", ""tasa_aprendizaje"": 0.0005, ""factor_tasa_aprendizaje_base"": 0.1, ""tamano_lote"": 32, ""epocas_maximas"": 2, ""paciencia_parada_temprana"": 4, ""suavizado_etiquetas"": 0.05, ""aumento_datos"": {""rotacion_maxima_grados"": 12, ""escala_minima_recorte"": 0.75, ""probabilidad_reflejo_horizontal"": 0.0, ""intensidad_color"": 0.25}}"

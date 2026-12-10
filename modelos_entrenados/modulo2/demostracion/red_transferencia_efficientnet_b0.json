@@ -1,0 +1,46 @@
+{
+  "familia": "transferencia",
+  "hiperparametros": {
+    "arquitectura_preentrenada": "efficientnet_b0",
+    "capas_descongeladas": "todas",
+    "tasa_dropout": 0.3,
+    "decaimiento_pesos_l2": 0.0001,
+    "optimizador": "adamw",
+    "tasa_aprendizaje": 0.0005,
+    "factor_tasa_aprendizaje_base": 0.1,
+    "tamano_lote": 32,
+    "epocas_maximas": 2,
+    "paciencia_parada_temprana": 4,
+    "suavizado_etiquetas": 0.05,
+    "aumento_datos": {
+      "rotacion_maxima_grados": 12,
+      "escala_minima_recorte": 0.75,
+      "probabilidad_reflejo_horizontal": 0.0,
+      "intensidad_color": 0.25
+    }
+  },
+  "semilla": 1000,
+  "clases": [
+    "conduccion_segura",
+    "giro",
+    "escribir_en_telefono",
+    "hablar_por_telefono",
+    "otros_comportamientos_riesgosos"
+  ],
+  "mejor_epoca": 2,
+  "historial": {
+    "perdida_entrenamiento": [
+      1.5260984515358136,
+      1.311186095607598
+    ],
+    "perdida_validacion": [
+      1.4821136534920794,
+      1.4207331691334841
+    ],
+    "exactitud_validacion": [
+      0.37351778656126483,
+      0.4525691699604743
+    ]
+  },
+  "numero_parametros_entrenables": 4013953
+}

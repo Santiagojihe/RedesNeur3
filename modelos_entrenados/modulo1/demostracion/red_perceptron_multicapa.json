@@ -1,0 +1,73 @@
+{
+  "familia": "mlp",
+  "hiperparametros": {
+    "longitud_ventana_rezagos_dias": 56,
+    "capas_ocultas": [
+      256,
+      128
+    ],
+    "funcion_activacion": "relu",
+    "tasa_dropout": 0.2,
+    "decaimiento_pesos_l2": 0.0001,
+    "optimizador": "adamw",
+    "tasa_aprendizaje": 0.001,
+    "tamano_lote": 128,
+    "epocas_maximas": 15,
+    "paciencia_parada_temprana": 15,
+    "peso_perdida_cuantilica": 1.0
+  },
+  "semilla": 1000,
+  "rutas": [
+    "VILLAVICENCIO-BOGOTA",
+    "BOGOTA-VILLAVICENCIO",
+    "PEREIRA-ARMENIA",
+    "ARMENIA-PEREIRA",
+    "PASTO-IPIALES",
+    "IPIALES-PASTO",
+    "CALI-BOGOTA",
+    "BOGOTA-CALI"
+  ],
+  "cuantiles": [
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "horizonte": 30,
+  "numero_parametros_entrenables": 183062,
+  "mejor_epoca": 11,
+  "historial_perdida_entrenamiento": [
+    1.3655813578452578,
+    1.2761660846007241,
+    1.2443916677725941,
+    1.2312325160873163,
+    1.2155753401206828,
+    1.2052266159614977,
+    1.1976756837351237,
+    1.1909206287138259,
+    1.1855802493717897,
+    1.1831258981956037,
+    1.1804215480563103,
+    1.1743408688254946,
+    1.1723117777521797,
+    1.171193451959568,
+    1.1688147631505756
+  ],
+  "historial_perdida_validacion": [
+    1.2882795333862305,
+    1.2283458709716797,
+    1.2565758228302002,
+    1.220374345779419,
+    1.1996126174926758,
+    1.1876087188720703,
+    1.1911969184875488,
+    1.1779015064239502,
+    1.1849536895751953,
+    1.1792010068893433,
+    1.1747846603393555,
+    1.1800168752670288,
+    1.1792261600494385,
+    1.180238962173462,
+    1.1788651943206787
+  ]
+}

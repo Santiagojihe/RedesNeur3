@@ -1,0 +1,6 @@
+modelo,configuraciones_probadas,segundos_computo,numero_parametros_entrenables,mase_validacion,hiperparametros,corridas_con_semillas
+ingenuo_estacional,1,0.003230399999893052,0,1.1597236981098746,,
+regresion_poisson_rezagos_calendario,4,1.0974158999999872,30,1.009579877033286,{'fuerza_regularizacion_l2': 1e-06},
+suavizamiento_exponencial,1,18.479133000000047,96,0.9794563128539951,,
+red_perceptron_multicapa,24,281.8299921,431510,0.7974751669686414,"{'longitud_ventana_rezagos_dias': 56, 'capas_ocultas': [512, 256], 'funcion_activacion': 'gelu', 'tasa_dropout': 0.1, 'decaimiento_pesos_l2': 0.0002102018204416145, 'optimizador': 'adam', 'tasa_aprendizaje': 0.0022175023622141156, 'tamano_lote': 256, 'epocas_maximas': 150, 'paciencia_parada_temprana': 15, 'peso_perdida_cuantilica': 1.0}",30.0
+red_secuencial_recurrente,24,569.9412993000001,84229,0.789506074107871,"{'tipo_celda_recurrente': 'lstm', 'longitud_ventana_rezagos_dias': 84, 'unidades_ocultas_recurrentes': 128, 'numero_capas_recurrentes': 1, 'capas_ocultas_cabeza': [64], 'funcion_activacion': 'relu', 'tasa_dropout': 0.2, 'decaimiento_pesos_l2': 1.1958799600703893e-05, 'optimizador': 'adam', 'tasa_aprendizaje': 0.0015228950967984595, 'tamano_lote': 128, 'epocas_maximas': 150, 'paciencia_parada_temprana': 15, 'peso_perdida_cuantilica': 1.0}",30.0

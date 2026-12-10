@@ -1,0 +1,7 @@
+{
+  "modelo": "red_transferencia_efficientnet_b0",
+  "umbral_de_minimo_costo": 0.3,
+  "costo_relativo_distraccion_no_detectada": 5.0,
+  "falsas_alarmas_por_1000": 420.7377866400798,
+  "no_detectadas_por_1000": 0.0
+}

@@ -1,0 +1,61 @@
+{
+  "archivos_ilegibles": [
+    {
+      "clase": "otros_comportamientos_riesgosos",
+      "archivo_original": "img_13318.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    },
+    {
+      "clase": "otros_comportamientos_riesgosos",
+      "archivo_original": "img_13396.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    },
+    {
+      "clase": "otros_comportamientos_riesgosos",
+      "archivo_original": "img_13541.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    },
+    {
+      "clase": "otros_comportamientos_riesgosos",
+      "archivo_original": "img_13625.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    },
+    {
+      "clase": "otros_comportamientos_riesgosos",
+      "archivo_original": "img_20398.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    },
+    {
+      "clase": "otros_comportamientos_riesgosos",
+      "archivo_original": "img_22266.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    },
+    {
+      "clase": "giro",
+      "archivo_original": "img_101434.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    },
+    {
+      "clase": "giro",
+      "archivo_original": "img_62337.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    },
+    {
+      "clase": "giro",
+      "archivo_original": "img_67523.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    },
+    {
+      "clase": "giro",
+      "archivo_original": "img_70552.jpg",
+      "fecha_modificacion_archivo": "2019-10-22"
+    }
+  ],
+  "imagenes_con_phash_identico_a_otra": 1955,
+  "valores_de_phash_repetidos_en_clases_distintas": 32,
+  "numero_grupos_de_escena": 190,
+  "imagenes_en_grupos_de_tamano_1": 39,
+  "tamano_grupo_mediano": 8.0,
+  "tamano_grupo_maximo": 322,
+  "grupos_con_mas_de_una_clase": 91
+}

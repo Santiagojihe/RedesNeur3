@@ -1,0 +1,122 @@
+# =====================================================================================
+# Módulo 1 - Pronóstico de demanda y planeación de la operación
+# Cualquier valor puede cambiarse sin editar código:
+#   python -m modulo1_demanda.ejecutar_experimento --fijar operacion.ocupacion_objetivo=0.8
+# =====================================================================================
+
+datos:
+  # Rutas = pares (origen, destino) con código DIVIPOLA del DANE (tabla gdxc-w37w de datos.gov.co).
+  # Se toman 4 corredores en ambos sentidos: el sentido de regreso es otra serie y se usa para el
+  # cálculo de vueltas y flota del corredor.
+  rutas_analizadas:
+    - {identificador_ruta: VILLAVICENCIO-BOGOTA, codigo_divipola_origen: "50001", codigo_divipola_destino: "11001", corredor: VILLAVICENCIO_BOGOTA}
+    - {identificador_ruta: BOGOTA-VILLAVICENCIO, codigo_divipola_origen: "11001", codigo_divipola_destino: "50001", corredor: VILLAVICENCIO_BOGOTA}
+    - {identificador_ruta: PEREIRA-ARMENIA,      codigo_divipola_origen: "66001", codigo_divipola_destino: "63001", corredor: PEREIRA_ARMENIA}
+    - {identificador_ruta: ARMENIA-PEREIRA,      codigo_divipola_origen: "63001", codigo_divipola_destino: "66001", corredor: PEREIRA_ARMENIA}
+    - {identificador_ruta: PASTO-IPIALES,        codigo_divipola_origen: "52001", codigo_divipola_destino: "52356", corredor: PASTO_IPIALES}
+    - {identificador_ruta: IPIALES-PASTO,        codigo_divipola_origen: "52356", codigo_divipola_destino: "52001", corredor: PASTO_IPIALES}
+    - {identificador_ruta: CALI-BOGOTA,          codigo_divipola_origen: "76001", codigo_divipola_destino: "11001", corredor: CALI_BOGOTA}
+    - {identificador_ruta: BOGOTA-CALI,          codigo_divipola_origen: "11001", codigo_divipola_destino: "76001", corredor: CALI_BOGOTA}
+  # Solo despachos en ORIGEN: los de TRANSITO registran pasajeros que suben en terminales intermedias.
+  tipo_despacho_objetivo: ORIGEN
+  fecha_inicio_series: "2021-01-01"     # el diccionario declara datos desde el 1-ene-2021
+  fecha_fin_series: "2026-03-30"        # último día con reporte completo en las 8 rutas (31-mar ya es parcial)
+  # Periodo de anomalía conocida (Paro Nacional 2021, bloqueos viales): se excluye de la pérdida.
+  periodos_excluidos_de_la_perdida:
+    - {inicio: "2021-04-28", fin: "2021-06-30", motivo: "Paro Nacional 2021 - bloqueos de vías"}
+  deteccion_anomalias:
+    ventana_mediana_movil_dias: 28
+    fraccion_minima_de_la_mediana: 0.25  # día con < 25 % de la mediana de los últimos días válidos = falla de reporte
+    multiplo_maximo_de_la_mediana: 4.0   # día con > 4 veces esa mediana = error de digitación/duplicación
+    dias_para_aceptar_cambio_de_nivel: 56  # cambio sostenido 56 días seguidos con datos = cambio real de nivel
+
+# Las particiones se definen sobre los DÍAS OBJETIVO. El conjunto completo de datos.gov.co no tiene datos de
+# ene-oct 2024 ni de dic-2025, por eso la prueba es ene-mar 2026: incluye el regreso de vacaciones de enero,
+# los puentes de Reyes (12-ene) y San José (23-mar) y el inicio de Semana Santa (Viernes de Dolores 27-mar).
+particiones_temporales:
+  fin_entrenamiento: "2025-06-30"
+  inicio_validacion: "2025-07-01"
+  fin_validacion: "2025-11-29"
+  inicio_prueba: "2026-01-01"
+  fin_prueba: "2026-03-30"
+  horizonte_pronostico_dias: 30
+  paso_entre_origenes_validacion_dias: 1   # validación: un origen por día (parada temprana y búsqueda)
+  paso_entre_origenes_prueba_dias: 7       # prueba: origen rodante semanal
+  dias_minimos_de_historia_para_entrenar: 120
+
+cuantiles_estimados: [0.5, 0.75, 0.9, 0.95]
+cuantil_alto_principal: 0.9
+
+red_mlp:
+  longitud_ventana_rezagos_dias: 56
+  capas_ocultas: [256, 128]
+  funcion_activacion: relu
+  tasa_dropout: 0.2
+  decaimiento_pesos_l2: 0.0001
+  optimizador: adamw
+  tasa_aprendizaje: 0.001
+  tamano_lote: 128
+  epocas_maximas: 150
+  paciencia_parada_temprana: 15
+  peso_perdida_cuantilica: 1.0
+
+red_secuencial:
+  tipo_celda_recurrente: lstm          # lstm | gru
+  longitud_ventana_rezagos_dias: 56
+  unidades_ocultas_recurrentes: 64
+  numero_capas_recurrentes: 1
+  capas_ocultas_cabeza: [128]
+  funcion_activacion: relu
+  tasa_dropout: 0.2
+  decaimiento_pesos_l2: 0.0001
+  optimizador: adamw
+  tasa_aprendizaje: 0.001
+  tamano_lote: 128
+  epocas_maximas: 150
+  paciencia_parada_temprana: 15
+  peso_perdida_cuantilica: 1.0
+
+busqueda_hiperparametros:
+  metodo: aleatoria                     # búsqueda aleatoria (Bergstra & Bengio, 2012)
+  numero_configuraciones_por_familia: 24
+  semilla_busqueda: 2026
+
+corridas_independientes:
+  numero_semillas: 30
+  semilla_base: 1000
+
+modo_demostracion:                      # corrida < 2 minutos
+  numero_configuraciones_por_familia: 2
+  numero_semillas: 2
+  epocas_maximas: 15
+
+# -------------------------------------------------------------------------------------
+# Parámetros operativos (preguntas de negocio)
+# -------------------------------------------------------------------------------------
+operacion:
+  ocupacion_objetivo: 0.85               # SUPUESTO de política de la empresa
+  # Sillas por clase de vehículo: SUPUESTO (rangos típicos de fichas homologadas); se contrasta en el
+  # reporte con el máximo de pasajeros por despacho observado en los datos.
+  capacidad_sillas_por_clase_vehiculo: {BUS: 40, BUSETA: 25, MICROBUS: 16, CAMIONETA: 12, CAMPERO: 7, AUTOMOVIL: 4}
+  # Clase usada para dimensionar cada corredor: "auto" = la clase con más despachos en el entrenamiento.
+  clase_vehiculo_por_corredor: {VILLAVICENCIO_BOGOTA: auto, PEREIRA_ARMENIA: auto, PASTO_IPIALES: auto, CALI_BOGOTA: auto}
+  # Duración de un sentido del viaje (horas): SUPUESTO a partir de distancias por carretera.
+  duracion_viaje_un_sentido_horas: {VILLAVICENCIO_BOGOTA: 3.0, PEREIRA_ARMENIA: 1.0, PASTO_IPIALES: 2.0, CALI_BOGOTA: 10.0}
+  tiempo_en_terminal_por_llegada_horas: 0.5    # alistamiento, abordaje y descargue (SUPUESTO)
+  horas_operacion_vehiculo_por_dia: 18         # ventana de despachos 5:00-23:00 (SUPUESTO; ver distribución horaria)
+  fraccion_flota_de_reserva: 0.10              # mantenimiento y alistamiento (Res. MinTransporte 315/2013, art. 4) (SUPUESTO de tamaño)
+  conductores:
+    # Código Sustantivo del Trabajo, art. 161, modificado por la Ley 2101 de 2021: 42 h semanales desde jul-2026.
+    jornada_maxima_semanal_horas: 42
+    dias_laborables_por_semana: 6
+    # Fracción de la jornada que es conducción efectiva (resto: alistamiento, espera, descansos). SUPUESTO.
+    fraccion_jornada_en_conduccion: 0.80
+    tasa_ausentismo: 0.08                      # SUPUESTO (incapacidades, vacaciones, licencias)
+    # Res. MinTransporte 315 de 2013, art. 6: recorridos de más de 8 h deben contar con un segundo conductor.
+    umbral_horas_recorrido_segundo_conductor: 8
+  costos:                                       # SUPUESTOS en pesos colombianos (COP)
+    margen_perdido_por_pasajero_no_atendido: 25000
+    costo_vehiculo_dia_ocioso: 350000
+  analisis_sensibilidad:
+    variaciones_relativas_demanda: [-0.2, -0.1, 0.0, 0.1, 0.2]
+    variaciones_relativas_parametros: [-0.2, -0.1, 0.0, 0.1, 0.2]

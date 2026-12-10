@@ -1,0 +1,5 @@
+familia,indice_configuracion,mase_validacion,perdida_validacion,mejor_epoca,segundos_entrenamiento,numero_parametros_entrenables,hp_longitud_ventana_rezagos_dias,hp_capas_ocultas,hp_funcion_activacion,hp_tasa_dropout,hp_decaimiento_pesos_l2,hp_optimizador,hp_tasa_aprendizaje,hp_tamano_lote,hp_epocas_maximas,hp_paciencia_parada_temprana,hp_peso_perdida_cuantilica,hp_tipo_celda_recurrente,hp_unidades_ocultas_recurrentes,hp_numero_capas_recurrentes,hp_capas_ocultas_cabeza
+mlp,0,0.8460780259509555,1.171703815460205,14,2.457525700000133,183062,56,"[256, 128]",relu,0.2,0.0001,adamw,0.001,128,15,15,1.0,,,,
+mlp,1,0.8883732802610398,1.1851481199264526,14,2.013600100000076,91926,84,[128],relu,0.2,2.522349155127739e-05,adamw,0.0005229319417499291,128,15,15,1.0,,,,
+secuencial,0,0.8491075480515291,1.1740840673446655,14,2.904426400000375,32517,56,,relu,0.2,0.0001,adamw,0.001,128,15,15,1.0,lstm,64.0,1.0,[128]
+secuencial,1,0.8551751732955064,1.1795376539230347,15,2.6808395000002747,8549,28,,relu,0.1,2.2194067388863696e-05,adam,0.0013510707886667623,128,15,15,1.0,gru,32.0,1.0,[64]

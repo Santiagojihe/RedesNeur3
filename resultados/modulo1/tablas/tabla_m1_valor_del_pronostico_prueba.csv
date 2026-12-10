@@ -1,0 +1,11 @@
+modelo,base_de_planeacion,columna,pasajeros_sin_atender,porcentaje_pasajeros_sin_atender,vehiculos_dia_sobrantes,vehiculos_dia_faltantes,vehiculos_dia_planificados,costo_total_cop
+red_secuencial_recurrente,puntual (media),pasajeros_pronosticados,59324.0,1.8522033864437346,5876.0,4763.0,53370.0,3539700000.0
+red_secuencial_recurrente,P50,cuantil_0.50,63594.0,1.985520567687662,5727.0,4801.0,53183.0,3594300000.0
+red_secuencial_recurrente,P75,cuantil_0.75,24321.0,0.7593459402888892,9092.0,2836.0,58513.0,3790225000.0
+red_secuencial_recurrente,P90,cuantil_0.90,8514.0,0.2658225951079151,13039.0,1364.0,63932.0,4776500000.0
+red_secuencial_recurrente,P95,cuantil_0.95,5693.0,0.177745834384468,16431.0,731.0,67957.0,5893175000.0
+suavizamiento_exponencial,puntual (media),pasajeros_pronosticados,79158.0,2.4714570100484314,7271.0,4752.0,54776.0,4523800000.0
+suavizamiento_exponencial,P50,cuantil_0.50,77053.0,2.4057350740956287,7418.0,4614.0,55061.0,4522625000.0
+suavizamiento_exponencial,P75,cuantil_0.75,42011.0,1.311659976870874,12212.0,2681.0,61788.0,5324475000.0
+suavizamiento_exponencial,P90,cuantil_0.90,18893.0,0.5898738888153442,19938.0,1375.0,70820.0,7450625000.0
+suavizamiento_exponencial,P95,cuantil_0.95,8928.0,0.278748429542338,28272.0,731.0,79798.0,10118400000.0

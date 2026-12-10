@@ -1,0 +1,17 @@
+# Python 3.13. PyTorch con CUDA 13.0 (para CPU, cambie el índice por https://download.pytorch.org/whl/cpu)
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.5.4
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.10.0
+statsmodels==0.15.0
+matplotlib==3.11.2
+pillow==13.0.0
+ImageHash==4.3.2
+PyYAML==6.0.4
+joblib==1.6.0
+requests==2.34.2
+streamlit==1.68.0

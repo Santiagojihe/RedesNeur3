@@ -1,0 +1,389 @@
+{
+  "rango_fechas_series": [
+    "2021-01-01",
+    "2026-03-30"
+  ],
+  "numero_dias": 1915,
+  "rutas": {
+    "VILLAVICENCIO-BOGOTA": {
+      "origen": "50001 VILLAVICENCIO",
+      "destino": "11001 BOGOTÁ, D.C.",
+      "pasajeros_totales_origen": 3683739,
+      "despachos_totales_origen": 292157,
+      "pasajeros_totales_en_transito_excluidos": 0,
+      "registros_con_fecha_fuera_del_rango": 6,
+      "despachos_con_cero_pasajeros": 40926,
+      "porcentaje_despachos_con_cero_pasajeros": 14.008221606875756,
+      "dias_sin_registro": 387,
+      "dias_anomalos": 36,
+      "dias_excluidos_de_la_perdida": 486,
+      "terminales_que_reportan": {
+        "T.T. DE VILLAVICENCIO": 3683739
+      },
+      "despachos_por_clase_vehiculo": [
+        {
+          "clase_vehiculo": "AUTOMOVIL",
+          "despachos": 490,
+          "pasajeros": 1402,
+          "maximo_pasajeros_en_un_registro": 8,
+          "pasajeros_promedio_por_despacho": 2.86
+        },
+        {
+          "clase_vehiculo": "BUS",
+          "despachos": 143617,
+          "pasajeros": 2606699,
+          "maximo_pasajeros_en_un_registro": 640,
+          "pasajeros_promedio_por_despacho": 18.15
+        },
+        {
+          "clase_vehiculo": "CAMIONETA",
+          "despachos": 21269,
+          "pasajeros": 111833,
+          "maximo_pasajeros_en_un_registro": 17,
+          "pasajeros_promedio_por_despacho": 5.26
+        },
+        {
+          "clase_vehiculo": "MICROBUS",
+          "despachos": 126781,
+          "pasajeros": 963805,
+          "maximo_pasajeros_en_un_registro": 80,
+          "pasajeros_promedio_por_despacho": 7.6
+        }
+      ]
+    },
+    "BOGOTA-VILLAVICENCIO": {
+      "origen": "11001 BOGOTÁ, D.C.",
+      "destino": "50001 VILLAVICENCIO",
+      "pasajeros_totales_origen": 1578260,
+      "despachos_totales_origen": 165587,
+      "pasajeros_totales_en_transito_excluidos": 1176,
+      "registros_con_fecha_fuera_del_rango": 13,
+      "despachos_con_cero_pasajeros": 21691,
+      "porcentaje_despachos_con_cero_pasajeros": 13.099458290807853,
+      "dias_sin_registro": 386,
+      "dias_anomalos": 17,
+      "dias_excluidos_de_la_perdida": 467,
+      "terminales_que_reportan": {
+        "T.T. DE BOGOTÁ SALITRE": 1578208,
+        "T.T. DE BOGOTÁ SUR": 52
+      },
+      "despachos_por_clase_vehiculo": [
+        {
+          "clase_vehiculo": "AUTOMOVIL",
+          "despachos": 666,
+          "pasajeros": 2403,
+          "maximo_pasajeros_en_un_registro": 8,
+          "pasajeros_promedio_por_despacho": 3.61
+        },
+        {
+          "clase_vehiculo": "BUS",
+          "despachos": 50021,
+          "pasajeros": 840062,
+          "maximo_pasajeros_en_un_registro": 97,
+          "pasajeros_promedio_por_despacho": 16.79
+        },
+        {
+          "clase_vehiculo": "BUSETA",
+          "despachos": 6109,
+          "pasajeros": 65781,
+          "maximo_pasajeros_en_un_registro": 27,
+          "pasajeros_promedio_por_despacho": 10.77
+        },
+        {
+          "clase_vehiculo": "CAMIONETA",
+          "despachos": 17035,
+          "pasajeros": 126215,
+          "maximo_pasajeros_en_un_registro": 16,
+          "pasajeros_promedio_por_despacho": 7.41
+        },
+        {
+          "clase_vehiculo": "MICROBUS",
+          "despachos": 91756,
+          "pasajeros": 543799,
+          "maximo_pasajeros_en_un_registro": 39,
+          "pasajeros_promedio_por_despacho": 5.93
+        }
+      ]
+    },
+    "PEREIRA-ARMENIA": {
+      "origen": "66001 PEREIRA",
+      "destino": "63001 ARMENIA",
+      "pasajeros_totales_origen": 3274604,
+      "despachos_totales_origen": 271056,
+      "pasajeros_totales_en_transito_excluidos": 779,
+      "registros_con_fecha_fuera_del_rango": 2,
+      "despachos_con_cero_pasajeros": 4929,
+      "porcentaje_despachos_con_cero_pasajeros": 1.8184434212856384,
+      "dias_sin_registro": 400,
+      "dias_anomalos": 4,
+      "dias_excluidos_de_la_perdida": 465,
+      "terminales_que_reportan": {
+        "T.T. DE PEREIRA": 3274604
+      },
+      "despachos_por_clase_vehiculo": [
+        {
+          "clase_vehiculo": "BUS",
+          "despachos": 4,
+          "pasajeros": 143,
+          "maximo_pasajeros_en_un_registro": 43,
+          "pasajeros_promedio_por_despacho": 35.75
+        },
+        {
+          "clase_vehiculo": "BUSETA",
+          "despachos": 85188,
+          "pasajeros": 675117,
+          "maximo_pasajeros_en_un_registro": 136,
+          "pasajeros_promedio_por_despacho": 7.93
+        },
+        {
+          "clase_vehiculo": "MICROBUS",
+          "despachos": 185864,
+          "pasajeros": 2599344,
+          "maximo_pasajeros_en_un_registro": 214,
+          "pasajeros_promedio_por_despacho": 13.99
+        }
+      ]
+    },
+    "ARMENIA-PEREIRA": {
+      "origen": "63001 ARMENIA",
+      "destino": "66001 PEREIRA",
+      "pasajeros_totales_origen": 1722065,
+      "despachos_totales_origen": 156657,
+      "pasajeros_totales_en_transito_excluidos": 1651,
+      "registros_con_fecha_fuera_del_rango": 20,
+      "despachos_con_cero_pasajeros": 5772,
+      "porcentaje_despachos_con_cero_pasajeros": 3.6844826595683564,
+      "dias_sin_registro": 399,
+      "dias_anomalos": 3,
+      "dias_excluidos_de_la_perdida": 466,
+      "terminales_que_reportan": {
+        "T.T. DE ARMENIA": 1722065
+      },
+      "despachos_por_clase_vehiculo": [
+        {
+          "clase_vehiculo": "BUS",
+          "despachos": 8127,
+          "pasajeros": 42693,
+          "maximo_pasajeros_en_un_registro": 36,
+          "pasajeros_promedio_por_despacho": 5.25
+        },
+        {
+          "clase_vehiculo": "BUSETA",
+          "despachos": 6758,
+          "pasajeros": 43977,
+          "maximo_pasajeros_en_un_registro": 35,
+          "pasajeros_promedio_por_despacho": 6.51
+        },
+        {
+          "clase_vehiculo": "MICROBUS",
+          "despachos": 141772,
+          "pasajeros": 1635395,
+          "maximo_pasajeros_en_un_registro": 61,
+          "pasajeros_promedio_por_despacho": 11.54
+        }
+      ]
+    },
+    "PASTO-IPIALES": {
+      "origen": "52001 PASTO",
+      "destino": "52356 IPIALES",
+      "pasajeros_totales_origen": 2253962,
+      "despachos_totales_origen": 197749,
+      "pasajeros_totales_en_transito_excluidos": 14507,
+      "registros_con_fecha_fuera_del_rango": 49,
+      "despachos_con_cero_pasajeros": 1171,
+      "porcentaje_despachos_con_cero_pasajeros": 0.5921648149927433,
+      "dias_sin_registro": 402,
+      "dias_anomalos": 18,
+      "dias_excluidos_de_la_perdida": 466,
+      "terminales_que_reportan": {
+        "T.T. DE PASTO": 2253962
+      },
+      "despachos_por_clase_vehiculo": [
+        {
+          "clase_vehiculo": "AUTOMOVIL",
+          "despachos": 1937,
+          "pasajeros": 7230,
+          "maximo_pasajeros_en_un_registro": 8,
+          "pasajeros_promedio_por_despacho": 3.73
+        },
+        {
+          "clase_vehiculo": "BUS",
+          "despachos": 4867,
+          "pasajeros": 59710,
+          "maximo_pasajeros_en_un_registro": 114,
+          "pasajeros_promedio_por_despacho": 12.27
+        },
+        {
+          "clase_vehiculo": "BUSETA",
+          "despachos": 9,
+          "pasajeros": 173,
+          "maximo_pasajeros_en_un_registro": 27,
+          "pasajeros_promedio_por_despacho": 19.22
+        },
+        {
+          "clase_vehiculo": "CAMIONETA",
+          "despachos": 27777,
+          "pasajeros": 217878,
+          "maximo_pasajeros_en_un_registro": 16,
+          "pasajeros_promedio_por_despacho": 7.84
+        },
+        {
+          "clase_vehiculo": "CAMPERO",
+          "despachos": 63162,
+          "pasajeros": 487133,
+          "maximo_pasajeros_en_un_registro": 42,
+          "pasajeros_promedio_por_despacho": 7.71
+        },
+        {
+          "clase_vehiculo": "MICROBUS",
+          "despachos": 99997,
+          "pasajeros": 1481838,
+          "maximo_pasajeros_en_un_registro": 82,
+          "pasajeros_promedio_por_despacho": 14.82
+        }
+      ]
+    },
+    "IPIALES-PASTO": {
+      "origen": "52356 IPIALES",
+      "destino": "52001 PASTO",
+      "pasajeros_totales_origen": 2235960,
+      "despachos_totales_origen": 199626,
+      "pasajeros_totales_en_transito_excluidos": 44976,
+      "registros_con_fecha_fuera_del_rango": 27,
+      "despachos_con_cero_pasajeros": 2012,
+      "porcentaje_despachos_con_cero_pasajeros": 1.007884744472163,
+      "dias_sin_registro": 381,
+      "dias_anomalos": 28,
+      "dias_excluidos_de_la_perdida": 456,
+      "terminales_que_reportan": {
+        "T.T. DE IPIALES": 2235960
+      },
+      "despachos_por_clase_vehiculo": [
+        {
+          "clase_vehiculo": "AUTOMOVIL",
+          "despachos": 11776,
+          "pasajeros": 47536,
+          "maximo_pasajeros_en_un_registro": 15,
+          "pasajeros_promedio_por_despacho": 4.04
+        },
+        {
+          "clase_vehiculo": "BUS",
+          "despachos": 9194,
+          "pasajeros": 126458,
+          "maximo_pasajeros_en_un_registro": 85,
+          "pasajeros_promedio_por_despacho": 13.75
+        },
+        {
+          "clase_vehiculo": "CAMIONETA",
+          "despachos": 83178,
+          "pasajeros": 655903,
+          "maximo_pasajeros_en_un_registro": 48,
+          "pasajeros_promedio_por_despacho": 7.89
+        },
+        {
+          "clase_vehiculo": "MICROBUS",
+          "despachos": 95478,
+          "pasajeros": 1406063,
+          "maximo_pasajeros_en_un_registro": 76,
+          "pasajeros_promedio_por_despacho": 14.73
+        }
+      ]
+    },
+    "CALI-BOGOTA": {
+      "origen": "76001 SANTIAGO DE CALI",
+      "destino": "11001 BOGOTÁ, D.C.",
+      "pasajeros_totales_origen": 1749353,
+      "despachos_totales_origen": 86904,
+      "pasajeros_totales_en_transito_excluidos": 2671933,
+      "registros_con_fecha_fuera_del_rango": 8,
+      "despachos_con_cero_pasajeros": 835,
+      "porcentaje_despachos_con_cero_pasajeros": 0.9608303415262819,
+      "dias_sin_registro": 429,
+      "dias_anomalos": 17,
+      "dias_excluidos_de_la_perdida": 476,
+      "terminales_que_reportan": {
+        "T.T. DE CALI": 1749116,
+        "T.T. DE IBAGUÉ": 237
+      },
+      "despachos_por_clase_vehiculo": [
+        {
+          "clase_vehiculo": "AUTOMOVIL",
+          "despachos": 1,
+          "pasajeros": 3,
+          "maximo_pasajeros_en_un_registro": 3,
+          "pasajeros_promedio_por_despacho": 3.0
+        },
+        {
+          "clase_vehiculo": "BUS",
+          "despachos": 86895,
+          "pasajeros": 1749286,
+          "maximo_pasajeros_en_un_registro": 140,
+          "pasajeros_promedio_por_despacho": 20.13
+        },
+        {
+          "clase_vehiculo": "BUSETA",
+          "despachos": 3,
+          "pasajeros": 23,
+          "maximo_pasajeros_en_un_registro": 10,
+          "pasajeros_promedio_por_despacho": 7.67
+        },
+        {
+          "clase_vehiculo": "CAMIONETA",
+          "despachos": 4,
+          "pasajeros": 29,
+          "maximo_pasajeros_en_un_registro": 8,
+          "pasajeros_promedio_por_despacho": 7.25
+        },
+        {
+          "clase_vehiculo": "MICROBUS",
+          "despachos": 1,
+          "pasajeros": 12,
+          "maximo_pasajeros_en_un_registro": 12,
+          "pasajeros_promedio_por_despacho": 12.0
+        }
+      ]
+    },
+    "BOGOTA-CALI": {
+      "origen": "11001 BOGOTÁ, D.C.",
+      "destino": "76001 SANTIAGO DE CALI",
+      "pasajeros_totales_origen": 1830456,
+      "despachos_totales_origen": 90001,
+      "pasajeros_totales_en_transito_excluidos": 3619433,
+      "registros_con_fecha_fuera_del_rango": 5,
+      "despachos_con_cero_pasajeros": 894,
+      "porcentaje_despachos_con_cero_pasajeros": 0.9933222964189287,
+      "dias_sin_registro": 421,
+      "dias_anomalos": 12,
+      "dias_excluidos_de_la_perdida": 465,
+      "terminales_que_reportan": {
+        "T.T. DE BOGOTÁ SALITRE": 1808955,
+        "T.T. DE BOGOTÁ SUR": 21208,
+        "T.T. DE IBAGUÉ": 289,
+        "T.T. DE MELGAR": 4
+      },
+      "despachos_por_clase_vehiculo": [
+        {
+          "clase_vehiculo": "BUS",
+          "despachos": 89999,
+          "pasajeros": 1830452,
+          "maximo_pasajeros_en_un_registro": 149,
+          "pasajeros_promedio_por_despacho": 20.34
+        },
+        {
+          "clase_vehiculo": "CAMIONETA",
+          "despachos": 1,
+          "pasajeros": 4,
+          "maximo_pasajeros_en_un_registro": 4,
+          "pasajeros_promedio_por_despacho": 4.0
+        },
+        {
+          "clase_vehiculo": "MICROBUS",
+          "despachos": 1,
+          "pasajeros": 0,
+          "maximo_pasajeros_en_un_registro": 0,
+          "pasajeros_promedio_por_despacho": 0.0
+        }
+      ]
+    }
+  }
+}

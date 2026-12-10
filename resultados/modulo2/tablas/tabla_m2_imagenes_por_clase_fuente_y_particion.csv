@@ -1,0 +1,7 @@
+clase,imagenes_en_archivo,archivos_ilegibles,imagenes_legibles,640x480_lote_2019,celular_2024,png_683x384_lote_2019,entrenamiento,prueba,validacion
+conduccion_segura,1679,0,1679,1531,124,24,1214,233,232
+escribir_en_telefono,1561,0,1561,1505,42,14,1155,197,209
+giro,1343,4,1339,1187,91,61,957,191,191
+hablar_por_telefono,1513,0,1513,1434,55,24,1090,212,211
+otros_comportamientos_riesgosos,1190,6,1184,972,152,60,845,170,169
+total,7286,10,7276,6629,464,183,5261,1003,1012

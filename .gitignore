@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+# Datos crudos (2,5 GB de imágenes y descargas): se obtienen con los scripts de descarga documentados
+datos/crudos/
+# Caché local de imágenes en memoria (1,4 GB): se regenera desde datos/procesados/modulo2/imagenes_256
+datos/procesados/modulo2/cache_imagenes_256_uint8.*
+resultados/*/registro_*.txt
+.streamlit/secrets.toml

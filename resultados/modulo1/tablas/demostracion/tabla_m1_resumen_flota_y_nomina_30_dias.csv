@@ -1,0 +1,9 @@
+corredor,base_de_planeacion,flota_maxima,flota_media,conductores_en_turno_maximo,conductores_en_nomina
+CALI_BOGOTA,cuantil_0.90,100.0,65.16666666666667,497.0,583
+CALI_BOGOTA,pasajeros_pronosticados,70.0,51.03333333333333,358.0,432
+PASTO_IPIALES,cuantil_0.90,74.0,54.03333333333333,168.0,184
+PASTO_IPIALES,pasajeros_pronosticados,58.0,44.166666666666664,129.0,145
+PEREIRA_ARMENIA,cuantil_0.90,53.0,37.233333333333334,76.0,84
+PEREIRA_ARMENIA,pasajeros_pronosticados,41.0,31.4,59.0,67
+VILLAVICENCIO_BOGOTA,cuantil_0.90,184.0,126.36666666666666,330.0,389
+VILLAVICENCIO_BOGOTA,pasajeros_pronosticados,118.0,90.73333333333333,214.0,259

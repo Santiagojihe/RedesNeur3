@@ -1,0 +1,132 @@
+{
+  "referencia_dentro_de_entrenamiento_minimo_error_pixeles_cuantiles_5_50_95": [
+    0.00015900425986551113,
+    0.0017046770806254108,
+    0.010144565709500406
+  ],
+  "numero_imagenes_legibles": 7276,
+  "numero_grupos": 190,
+  "imagenes_por_particion_y_clase": {
+    "entrenamiento": {
+      "conduccion_segura": 1214,
+      "escribir_en_telefono": 1155,
+      "giro": 957,
+      "hablar_por_telefono": 1090,
+      "otros_comportamientos_riesgosos": 845
+    },
+    "prueba": {
+      "conduccion_segura": 233,
+      "escribir_en_telefono": 197,
+      "giro": 191,
+      "hablar_por_telefono": 212,
+      "otros_comportamientos_riesgosos": 170
+    },
+    "validacion": {
+      "conduccion_segura": 232,
+      "escribir_en_telefono": 209,
+      "giro": 191,
+      "hablar_por_telefono": 211,
+      "otros_comportamientos_riesgosos": 169
+    }
+  },
+  "grupos_repartidos_en_mas_de_una_particion": 0,
+  "verificacion_validacion_contra_entrenamiento": {
+    "imagenes_con_alarma_dhash_menor_o_igual_al_umbral": 179,
+    "alarmas_dhash_confirmadas_por_pixeles": 12,
+    "pares_mas_cercanos_por_pixeles_identificadores": [
+      [
+        "other_activities__2019-04-2416-33-48",
+        "texting_phone__2019-04-2416-09-25"
+      ],
+      [
+        "other_activities__2019-04-2416-33-00",
+        "other_activities__2019-04-2416-05-13"
+      ],
+      [
+        "other_activities__img_21461",
+        "other_activities__img_27314"
+      ],
+      [
+        "talking_phone__img_36309",
+        "texting_phone__img_17933"
+      ],
+      [
+        "other_activities__2019-04-2416-36-56",
+        "turning__2019-04-2416-01-44"
+      ],
+      [
+        "other_activities__2019-04-2416-33-52",
+        "turning__2019-04-2416-01-33"
+      ]
+    ],
+    "imagenes_con_error_pixeles_menor_al_umbral": 0,
+    "imagenes_con_similitud_coseno_mayor_o_igual_a_casi_duplicado": 0,
+    "minimo_dhash_cuantiles_5_50_95": [
+      5.0,
+      9.0,
+      14.0
+    ],
+    "minimo_error_pixeles_cuantiles_5_50_95": [
+      0.010528084633269832,
+      0.01870551264833195,
+      0.03252412968302816
+    ],
+    "maxima_similitud_coseno_cuantiles_5_50_95": [
+      0.8325190782546997,
+      0.8745229542255402,
+      0.9166684716939926
+    ]
+  },
+  "verificacion_prueba_contra_entrenamiento": {
+    "imagenes_con_alarma_dhash_menor_o_igual_al_umbral": 293,
+    "alarmas_dhash_confirmadas_por_pixeles": 3,
+    "pares_mas_cercanos_por_pixeles_identificadores": [
+      [
+        "safe_driving__img_31355",
+        "safe_driving__img_58710"
+      ],
+      [
+        "safe_driving__img_98115",
+        "texting_phone__img_28975"
+      ],
+      [
+        "other_activities__img_17534",
+        "other_activities__img_26400"
+      ],
+      [
+        "turning__img_68990",
+        "other_activities__img_25530"
+      ],
+      [
+        "turning__img_87728",
+        "other_activities__img_25530"
+      ],
+      [
+        "turning__IMG_20240930_133340955_HDR_AE",
+        "texting_phone__IMG_20240930_133034767_HDR_AE"
+      ]
+    ],
+    "imagenes_con_error_pixeles_menor_al_umbral": 0,
+    "imagenes_con_similitud_coseno_mayor_o_igual_a_casi_duplicado": 0,
+    "minimo_dhash_cuantiles_5_50_95": [
+      4.0,
+      8.0,
+      15.0
+    ],
+    "minimo_error_pixeles_cuantiles_5_50_95": [
+      0.010576880220128754,
+      0.01590117611914682,
+      0.03142450900968686
+    ],
+    "maxima_similitud_coseno_cuantiles_5_50_95": [
+      0.8206458806991577,
+      0.8686589002609253,
+      0.910621726512909
+    ]
+  },
+  "referencia_dentro_de_entrenamiento_maxima_similitud_cuantiles_5_50_95": [
+    0.9251611649990081,
+    0.9750247001647949,
+    0.9928799450397492
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "nombre_conjunto": "Operación de pasajeros y despacho de vehículos en la modalidad de transporte de pasajeros por carretera",
+  "descripcion_conjunto": "Corresponde a los datos de movilidad de pasajeros y despachos de vehículos desde las terminales terrestres de pasajeros habilitadas y/o homologadas del país,  presentados en el tablero de control publicado en el portal logístico de Colombia del Ministerio de Transporte.  Datos disponibles desde 1 de enero de 2021.",
+  "entidad_publicadora": "Superintendencia de Transporte - SUPERTRANSPORTE, Bogotá D.C.",
+  "fecha_consulta": "2026-12-10T13:05:19.365630",
+  "numero_registros_conjunto_completo": 49202812,
+  "numero_variables": 10,
+  "fecha_minima_conjunto": "2019-08-04T00:00:00.000",
+  "fecha_maxima_conjunto": "6202-04-13T00:00:00.000",
+  "diccionario_variables": [
+    {
+      "nombre_campo": "terminal",
+      "tipo_dato": "text",
+      "descripcion_diccionario": "Corresponde a la sede de la terminal desde donde se realizan y reportan los despachos"
+    },
+    {
+      "nombre_campo": "clase_vehiculo",
+      "tipo_dato": "text",
+      "descripcion_diccionario": "Identificador numérico dado por el RUNT"
+    },
+    {
+      "nombre_campo": "nivel_servicio",
+      "tipo_dato": "text",
+      "descripcion_diccionario": "1 BASICO - CORRIENTE 2 LUJO 3 CORRIENTE DIRECTO"
+    },
+    {
+      "nombre_campo": "municipio_origen_ruta",
+      "tipo_dato": "text",
+      "descripcion_diccionario": "Código Divipola del municipio de origen de la ruta"
+    },
+    {
+      "nombre_campo": "municipio_destino_ruta",
+      "tipo_dato": "text",
+      "descripcion_diccionario": "Código Divipola del departamento de destino de la ruta"
+    },
+    {
+      "nombre_campo": "fecha_despacho",
+      "tipo_dato": "calendar_date",
+      "descripcion_diccionario": "Fecha de realización del despacho. date (DD/MM/YYYY)"
+    },
+    {
+      "nombre_campo": "hora_despacho",
+      "tipo_dato": "text",
+      "descripcion_diccionario": "Hora 24H (hh)"
+    },
+    {
+      "nombre_campo": "tipo_despacho",
+      "tipo_dato": "text",
+      "descripcion_diccionario": "1 = Si el despacho de la ruta es en origen, y 2 = Si el despacho de la ruta es en transito"
+    },
+    {
+      "nombre_campo": "despachos",
+      "tipo_dato": "number",
+      "descripcion_diccionario": "Número vehículos de transporte de pasajeros por carretera que salen desde la terminal"
+    },
+    {
+      "nombre_campo": "pasajeros",
+      "tipo_dato": "number",
+      "descripcion_diccionario": "Número de pasajeros que abordaron viaje desde la terminal de transporte. Las terminales en tránsito sólo deben reportar los pasajeros que abordaron el vehículo en dicha terminal."
+    }
+  ],
+  "valores_observados_variables_categoricas": [
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "AUTOMOVIL",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "682832"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "AUTOMOVIL",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "933416"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "BUS",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "3646252"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "BUS",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "8331328"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "BUS",
+      "nivel_servicio": "PREFERENCIAL DE LUJO",
+      "numero_registros": "3157"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "BUSETA",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "1919781"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "BUSETA",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "2617267"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "BUSETA",
+      "nivel_servicio": "PREFERENCIAL DE LUJO",
+      "numero_registros": "1289"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "CAMIONETA",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "2649887"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "CAMIONETA",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "2317786"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "CAMIONETA",
+      "nivel_servicio": "PREFERENCIAL DE LUJO",
+      "numero_registros": "485"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "CAMPERO",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "448519"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "CAMPERO",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "402034"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "MICROBUS",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "6211096"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "MICROBUS",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "8958737"
+    },
+    {
+      "tipo_despacho": "ORIGEN",
+      "clase_vehiculo": "MICROBUS",
+      "nivel_servicio": "PREFERENCIAL DE LUJO",
+      "numero_registros": "232"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "AUTOMOVIL",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "55007"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "AUTOMOVIL",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "9265"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "BUS",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "1208540"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "BUS",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "4602424"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "BUS",
+      "nivel_servicio": "PREFERENCIAL DE LUJO",
+      "numero_registros": "255"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "BUSETA",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "227378"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "BUSETA",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "803063"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "BUSETA",
+      "nivel_servicio": "PREFERENCIAL DE LUJO",
+      "numero_registros": "60"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "CAMIONETA",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "377933"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "CAMIONETA",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "196803"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "CAMPERO",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "4043"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "CAMPERO",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "12476"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "MICROBUS",
+      "nivel_servicio": "BASICO",
+      "numero_registros": "1122991"
+    },
+    {
+      "tipo_despacho": "TRANSITO",
+      "clase_vehiculo": "MICROBUS",
+      "nivel_servicio": "LUJO",
+      "numero_registros": "1458476"
+    }
+  ]
+}
