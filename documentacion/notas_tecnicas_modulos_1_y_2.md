@@ -236,6 +236,13 @@ dominante en los despachos del corredor (microbús en Villavicencio, Pereira y P
   EfficientNet-B0 congelada (ImageNet).
 - (a) CNN desde cero: bloques [Conv3×3–BN–ReLU]×k + MaxPool, promedio global, dropout y capa densa.
 - (b) EfficientNet-B0 con ajuste fino (Tan y Le, 2019): nueva cabeza densa y tasa de aprendizaje de la base = factor × tasa de la cabeza.
+- **Presupuesto de búsqueda y semillas (decisión declarada).** Cada una de las 8 configuraciones de la búsqueda
+  aleatoria de cada red se entrena **una vez** (semilla 2026). La mejor configuración de todas, por F1 macro de
+  validación, se entrena con las **30 semillas** (1000-1029) y se reporta su media, desviación, mínimo y máximo. La
+  otra red se reporta con su mejor configuración de la búsqueda (una sola corrida), lo que hay que advertir al
+  compararlas: su resultado no tiene barra de variabilidad entre semillas. La razón es el costo: con 30 semillas para
+  cada red, la corrida pasaba de ~2,5 h a ~4 h en una RTX 3060 Ti. Cambiar a 30 semillas para ambas es una línea
+  de la configuración (`corridas_independientes.familias_con_semillas: todas`).
 - Aumento de datos en GPU: rotación, recorte-escala, reflejo opcional y brillo/contraste/saturación. Precisión
   mixta, OneCycle, suavizado de etiquetas y parada temprana con la pérdida de validación.
 

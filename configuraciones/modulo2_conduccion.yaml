@@ -64,6 +64,11 @@ busqueda_hiperparametros:
 corridas_independientes:
   numero_semillas: 30
   semilla_base: 1000
+  # Qué familias reciben las semillas independientes tras la búsqueda (cada configuración se entrena una vez):
+  #   mejor -> solo la mejor configuración de todas las familias, por F1 macro de validación (las demás familias
+  #            se reportan con su mejor configuración de la búsqueda, una sola corrida);
+  #   todas -> la mejor configuración de cada familia (duplica el tiempo de las semillas).
+  familias_con_semillas: mejor
 
 modo_demostracion:
   numero_configuraciones_por_familia: 1

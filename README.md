@@ -37,9 +37,13 @@ Los datos procesados y los modelos entrenados están en el repositorio: **nada d
 | Módulo 1, completo (24 configuraciones por familia + 30 semillas) | `python -m modulo1_demanda.ejecutar_experimento` | ~15 min (GPU) |
 | Módulo 1, preguntas de negocio y figuras | `python -m modulo1_demanda.preguntas_negocio_y_figuras` | < 1 min |
 | Módulo 2, demostración | `python -m modulo2_conduccion.ejecutar_experimento --modo demostracion` | ~45 s (GPU) |
-| Módulo 2, completo | `python -m modulo2_conduccion.ejecutar_experimento` | ~4 h (GPU) |
+| Módulo 2, completo (8 configuraciones por red, una corrida cada una + 30 semillas de la mejor) | `python -m modulo2_conduccion.ejecutar_experimento` | ~2,5 h (GPU) |
 | Módulo 2, figuras (Grad-CAM, matriz de confusión, umbrales) | `python -m modulo2_conduccion.figuras_resultados_imagenes` | < 1 min |
 | Aplicación web | `streamlit run aplicacion_web/aplicacion.py` | — |
+
+**Semillas del módulo 2.** Cada configuración de la búsqueda de cada red se entrena una vez; solo la mejor configuración
+de todas (F1 macro de validación) recibe las 30 semillas. Para dar 30 semillas a cada red:
+`--fijar corridas_independientes.familias_con_semillas=todas` (duplica el tiempo de las semillas).
 
 **Reanudación del módulo 2.** La corrida completa guarda cada configuración de la búsqueda y cada semilla en
 `resultados/modulo2/completo/puntos_de_control/`; si se interrumpe, basta relanzar el mismo comando y continúa donde
