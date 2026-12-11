@@ -84,7 +84,8 @@
   },
   "corridas_independientes": {
     "numero_semillas": 30,
-    "semilla_base": 1000
+    "semilla_base": 1000,
+    "familias_con_semillas": "mejor"
   },
   "modo_demostracion": {
     "numero_configuraciones_por_familia": 1,

@@ -23,7 +23,7 @@
       "intensidad_color": 0.25
     }
   },
-  "semilla": 1000,
+  "semilla": 2026,
   "clases": [
     "conduccion_segura",
     "giro",
@@ -34,16 +34,16 @@
   "mejor_epoca": 2,
   "historial": {
     "perdida_entrenamiento": [
-      1.6347317245372197,
-      1.5842507403764132
+      1.6363913195516975,
+      1.5918652790731955
     ],
     "perdida_validacion": [
-      1.6914670514495005,
-      1.6110046447030169
+      1.680689559152475,
+      1.6189157689512954
     ],
     "exactitud_validacion": [
-      0.22628458498023715,
-      0.25592885375494073
+      0.23221343873517786,
+      0.274703557312253
     ]
   },
   "numero_parametros_entrenables": 1174501

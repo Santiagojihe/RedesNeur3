@@ -1,6 +1,6 @@
 ,conduccion_segura,giro,escribir_en_telefono,hablar_por_telefono,otros_comportamientos_riesgosos
-conduccion_segura,155,0,48,0,30
-giro,30,6,107,0,48
-escribir_en_telefono,49,0,139,0,9
-hablar_por_telefono,77,0,121,0,14
-otros_comportamientos_riesgosos,63,0,81,0,26
+conduccion_segura,191,0,2,0,40
+giro,93,2,58,0,38
+escribir_en_telefono,166,0,18,2,11
+hablar_por_telefono,178,0,18,0,16
+otros_comportamientos_riesgosos,131,0,10,0,29

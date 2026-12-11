@@ -3,9 +3,9 @@ regresion_logistica_sobre_embeddings,0.6650049850448654,0.6596559091323805,,
 regresion_logistica_sobre_embeddings,0.7223502304147466,0.715191678624427,fuente=640x480_lote_2019,868.0
 regresion_logistica_sobre_embeddings,0.3046875,0.30756447853222046,fuente=celular_2024,128.0
 regresion_logistica_sobre_embeddings,0.14285714285714285,0.08333333333333333,fuente=png_683x384_lote_2019,7.0
-red_convolucional_desde_cero,0.325024925224327,0.2295721367598537,,
-red_convolucional_desde_cero,0.33294930875576034,0.20230733970335396,fuente=640x480_lote_2019,868.0
-red_convolucional_desde_cero,0.2890625,0.14804355630010768,fuente=celular_2024,128.0
+red_convolucional_desde_cero,0.23928215353938184,0.1430814777269312,,
+red_convolucional_desde_cero,0.24193548387096775,0.109818824569156,fuente=640x480_lote_2019,868.0
+red_convolucional_desde_cero,0.234375,0.08388278388278389,fuente=celular_2024,128.0
 red_convolucional_desde_cero,0.0,0.0,fuente=png_683x384_lote_2019,7.0
 red_transferencia_efficientnet_b0,0.4695912263210369,0.44012779762300597,,
 red_transferencia_efficientnet_b0,0.5080645161290323,0.44297555187956705,fuente=640x480_lote_2019,868.0
