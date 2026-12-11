@@ -1,0 +1,60 @@
+{
+  "numero_usuarios": 999,
+  "numero_destinos_filas": 1000,
+  "numero_destinos_nombres_distintos": 5,
+  "numero_tipos_destino": 5,
+  "numero_resenas": 999,
+  "numero_visitas_historial": 999,
+  "numero_interacciones_unicas": 1998,
+  "pares_usuario_destino_repetidos_entre_fuentes": 0,
+  "usuarios_con_alguna_interaccion": 858,
+  "destinos_con_alguna_interaccion": 866,
+  "usuarios_sin_interacciones": 141,
+  "escala_calificacion": [
+    1,
+    5
+  ],
+  "calificacion_media": 2.964,
+  "distribucion_calificacion": {
+    "1": 404,
+    "2": 427,
+    "3": 386,
+    "4": 399,
+    "5": 382
+  },
+  "densidad_matriz_todos": 0.002,
+  "densidad_matriz_con_interaccion": 0.00268899691532486,
+  "variables_usuario": [
+    "Name",
+    "Email",
+    "Preferences",
+    "Gender",
+    "NumberOfAdults",
+    "NumberOfChildren"
+  ],
+  "variables_destino": [
+    "Name",
+    "State",
+    "Type",
+    "Popularity",
+    "BestTimeToVisit"
+  ],
+  "claves_huerfanas": {
+    "resenas_usuario": 0,
+    "resenas_destino": 0,
+    "historial_usuario": 0,
+    "historial_destino": 0
+  },
+  "nombres_de_usuario_distintos": 20,
+  "correos_distintos": 20,
+  "preferencias_distintas": 3,
+  "fechas_de_visita_distintas": 3,
+  "textos_de_resena_distintos": 3,
+  "destinos_por_nombre": {
+    "Taj Mahal": 200,
+    "Goa Beaches": 200,
+    "Jaipur City": 200,
+    "Kerala Backwaters": 200,
+    "Leh Ladakh": 200
+  }
+}
