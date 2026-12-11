@@ -79,6 +79,9 @@ python -m modulo2_conduccion.analisis_descriptivo_imagenes
 
 ## Semillas
 
+
+       hola
+
 - Semilla global de búsquedas: `2026` (`busqueda_hiperparametros.semilla_busqueda`); partición de imágenes: `2026`.
 - Corridas independientes: semillas `1000, 1001, ..., 1029` (`corridas_independientes.semilla_base` + índice).
 - Se despliega la semilla con mejor métrica de **validación**; la prueba no interviene en ninguna selección.
