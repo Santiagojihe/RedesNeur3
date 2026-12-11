@@ -33,3 +33,49 @@ analisis:
   nivel_significancia: 0.05
   remuestreos_bootstrap: 2000
   semilla_analisis: 2026
+
+# -------------------------------------------------------------------------------------
+# Etapa 2: evaluación, modelos de referencia y red neuronal
+# -------------------------------------------------------------------------------------
+recomendacion:
+  valores_de_k: [1, 3, 5, 10, 20]       # K para las curvas de Precision, Recall y NDCG
+  k_principal: 10                        # K con el que se elige y se reporta (número de destinos que se muestran al cliente)
+  semilla_desempate: 2026                # los empates de puntaje se resuelven al azar (con esta semilla), nunca por el orden de los identificadores
+  # Usuarios con "pocas" interacciones de entrenamiento: <= este valor; "muchas": el resto.
+  maximo_interacciones_de_pocas: 1
+
+modelos_referencia:
+  # Vecinos más cercanos ítem-ítem (similitud coseno): se elige el número de vecinos con NDCG@K de validación.
+  rejilla_vecinos: [5, 20, 50, 200]
+  # Factorización de matrices (SVD truncada de la matriz usuario-destino): se elige el número de factores con validación.
+  rejilla_factores: [2, 4, 8, 16, 32]
+
+red_dos_torres:
+  dimension_embedding: 32
+  capas_ocultas: [64]                   # MLP de cada torre; [] = lineal
+  perdida: bpr                          # bpr | bce
+  negativos_por_positivo: 4
+  tasa_aprendizaje: 0.003
+  decaimiento_pesos_l2: 0.00001
+  tasa_dropout: 0.1
+  tamano_lote: 128
+  epocas_maximas: 80
+  paciencia_parada_temprana: 10
+  # Probabilidad de ocultar el identificador del usuario al entrenar, para que la torre aprenda a recomendar solo con
+  # sus preferencias (usuarios nuevos, sin historial).
+  probabilidad_olvido_id_usuario: 0.2
+  usar_contenido: true                  # variables de contenido de usuario (preferencias, género, adultos, niños) y de destino (tipo, estado, época, popularidad)
+
+busqueda_hiperparametros:
+  metodo: aleatoria                     # búsqueda aleatoria (Bergstra & Bengio, 2012)
+  numero_configuraciones: 24
+  semilla_busqueda: 2026
+
+corridas_independientes:
+  numero_semillas: 30
+  semilla_base: 1000
+
+modo_demostracion:                      # corrida < 2 minutos
+  numero_configuraciones: 2
+  numero_semillas: 2
+  epocas_maximas: 6
