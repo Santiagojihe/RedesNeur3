@@ -1,0 +1,35 @@
+# =====================================================================================
+# Módulo 3 - Recomendación de destinos de viaje (India)
+# Cualquier valor puede cambiarse sin editar código:
+#   cd "Modulo 3"
+#   python -m modulo3_recomendacion.particion --fijar particion.semilla_particion=7
+# =====================================================================================
+
+datos:
+  # Carpeta con los CSV originales de Kaggle (relativa a la carpeta "Modulo 3"). No se modifica.
+  directorio_crudos: "Data_raw"
+  archivos:
+    destinos: Expanded_Destinations.csv
+    resenas: Final_Updated_Expanded_Reviews.csv
+    historial: Final_Updated_Expanded_UserHistory.csv
+    usuarios: Final_Updated_Expanded_Users.csv
+  # Las preferencias de los usuarios usan otro nombre que el tipo de destino; esta tabla las empata.
+  preferencia_a_tipo_destino: {Beaches: Beach, Historical: Historical, Nature: Nature, Adventure: Adventure, City: City}
+  # Qué cuenta como interacción positiva al entrenar y evaluar:
+  #   cualquier_interaccion -> toda reseña o visita (retroalimentación implícita)
+  #   calificacion_minima   -> solo las que tienen calificación >= calificacion_minima_positivo
+  definicion_positivo: cualquier_interaccion
+  calificacion_minima_positivo: 4
+
+particion:
+  semilla_particion: 2026
+  # Usuarios "nuevos": se separan completos (todas sus interacciones) para simular el arranque en frío.
+  fraccion_usuarios_nuevos: 0.15
+  # Usuarios con historial: 1 interacción a prueba (si tienen >= 2) y 1 a validación (si tienen >= 3).
+  interacciones_prueba_por_usuario: 1
+  interacciones_validacion_por_usuario: 1
+
+analisis:
+  nivel_significancia: 0.05
+  remuestreos_bootstrap: 2000
+  semilla_analisis: 2026
