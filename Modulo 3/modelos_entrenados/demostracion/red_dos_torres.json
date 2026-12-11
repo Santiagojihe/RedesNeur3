@@ -1,0 +1,89 @@
+{
+  "hiperparametros": {
+    "dimension_embedding": 32,
+    "capas_ocultas": [
+      64
+    ],
+    "perdida": "bpr",
+    "negativos_por_positivo": 4,
+    "tasa_aprendizaje": 0.003,
+    "decaimiento_pesos_l2": 1e-05,
+    "tasa_dropout": 0.1,
+    "tamano_lote": 128,
+    "epocas_maximas": 6,
+    "paciencia_parada_temprana": 10,
+    "probabilidad_olvido_id_usuario": 0.2,
+    "usar_contenido": true
+  },
+  "semilla": 1000,
+  "k_principal": 10,
+  "mejor_epoca": 2,
+  "numero_parametros_entrenables": 73920,
+  "historial": [
+    {
+      "epoca": 1,
+      "perdida_entrenamiento": 0.6926346346735954,
+      "perdida_validacion": 0.6894657015800476,
+      "ndcg_validacion": 0.007155406478649773
+    },
+    {
+      "epoca": 2,
+      "perdida_entrenamiento": 0.6814342960715294,
+      "perdida_validacion": 0.688393771648407,
+      "ndcg_validacion": 0.010854357622494048
+    },
+    {
+      "epoca": 3,
+      "perdida_entrenamiento": 0.6688295975327492,
+      "perdida_validacion": 0.6930621862411499,
+      "ndcg_validacion": 0.005311200880583869
+    },
+    {
+      "epoca": 4,
+      "perdida_entrenamiento": 0.6400061994791031,
+      "perdida_validacion": 0.7195817232131958,
+      "ndcg_validacion": 0.003824950182967983
+    },
+    {
+      "epoca": 5,
+      "perdida_entrenamiento": 0.573428601026535,
+      "perdida_validacion": 0.8588486909866333,
+      "ndcg_validacion": 0.0028296662644693568
+    },
+    {
+      "epoca": 6,
+      "perdida_entrenamiento": 0.4627760648727417,
+      "perdida_validacion": 1.1010104417800903,
+      "ndcg_validacion": 0.0
+    }
+  ],
+  "nombres_caracteristicas_usuario": [
+    "prefiere_Adventure",
+    "prefiere_Beach",
+    "prefiere_City",
+    "prefiere_Historical",
+    "prefiere_Nature",
+    "genero_masculino",
+    "adultos_estandarizado",
+    "ninos_estandarizado"
+  ],
+  "nombres_caracteristicas_destino": [
+    "type_Adventure",
+    "type_Beach",
+    "type_City",
+    "type_Historical",
+    "type_Nature",
+    "state_Goa",
+    "state_Jammu and Kashmir",
+    "state_Kerala",
+    "state_Rajasthan",
+    "state_Uttar Pradesh",
+    "besttimetovisit_Apr-Jun",
+    "besttimetovisit_Nov-Feb",
+    "besttimetovisit_Nov-Mar",
+    "besttimetovisit_Oct-Mar",
+    "besttimetovisit_Sep-Mar",
+    "popularidad_catalogo_estandarizada"
+  ],
+  "definicion_positivo": "cualquier_interaccion"
+}

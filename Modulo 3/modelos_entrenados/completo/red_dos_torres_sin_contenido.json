@@ -1,0 +1,335 @@
+{
+  "hiperparametros": {
+    "dimension_embedding": 32,
+    "capas_ocultas": [
+      128
+    ],
+    "perdida": "bpr",
+    "negativos_por_positivo": 2,
+    "tasa_aprendizaje": 0.008298755892291959,
+    "decaimiento_pesos_l2": 0.0001792707758413641,
+    "tasa_dropout": 0.1,
+    "tamano_lote": 128,
+    "epocas_maximas": 80,
+    "paciencia_parada_temprana": 10,
+    "probabilidad_olvido_id_usuario": 0.2,
+    "usar_contenido": false
+  },
+  "semilla": 1023,
+  "k_principal": 10,
+  "mejor_epoca": 37,
+  "numero_parametros_entrenables": 80704,
+  "historial": [
+    {
+      "epoca": 1,
+      "perdida_entrenamiento": 0.6949701309204102,
+      "perdida_validacion": 0.6959149241447449,
+      "ndcg_validacion": 0.0026673560761773145
+    },
+    {
+      "epoca": 2,
+      "perdida_entrenamiento": 0.6484781503677368,
+      "perdida_validacion": 0.9010511636734009,
+      "ndcg_validacion": 0.00131928587817786
+    },
+    {
+      "epoca": 3,
+      "perdida_entrenamiento": 0.5590225458145142,
+      "perdida_validacion": 0.8261983394622803,
+      "ndcg_validacion": 0.002922462319695881
+    },
+    {
+      "epoca": 4,
+      "perdida_entrenamiento": 0.5074404031038284,
+      "perdida_validacion": 1.5437796115875244,
+      "ndcg_validacion": 0.0015950983632347891
+    },
+    {
+      "epoca": 5,
+      "perdida_entrenamiento": 0.5015121772885323,
+      "perdida_validacion": 1.5884933471679688,
+      "ndcg_validacion": 0.0012345679012345679
+    },
+    {
+      "epoca": 6,
+      "perdida_entrenamiento": 0.42583194002509117,
+      "perdida_validacion": 1.7261254787445068,
+      "ndcg_validacion": 0.00131928587817786
+    },
+    {
+      "epoca": 7,
+      "perdida_entrenamiento": 0.3646369092166424,
+      "perdida_validacion": 3.1512820720672607,
+      "ndcg_validacion": 0.002914384241412649
+    },
+    {
+      "epoca": 8,
+      "perdida_entrenamiento": 0.3249242175370455,
+      "perdida_validacion": 3.1960508823394775,
+      "ndcg_validacion": 0.002305178369078597
+    },
+    {
+      "epoca": 9,
+      "perdida_entrenamiento": 0.34258790500462055,
+      "perdida_validacion": 2.8303771018981934,
+      "ndcg_validacion": 0.0042548081856261565
+    },
+    {
+      "epoca": 10,
+      "perdida_entrenamiento": 0.2823108732700348,
+      "perdida_validacion": 3.2397050857543945,
+      "ndcg_validacion": 0.003504822255888486
+    },
+    {
+      "epoca": 11,
+      "perdida_entrenamiento": 0.3101028874516487,
+      "perdida_validacion": 2.899073362350464,
+      "ndcg_validacion": 0.006040480568783176
+    },
+    {
+      "epoca": 12,
+      "perdida_entrenamiento": 0.24655066430568695,
+      "perdida_validacion": 3.78879976272583,
+      "ndcg_validacion": 0.00613791549174816
+    },
+    {
+      "epoca": 13,
+      "perdida_entrenamiento": 0.22468233481049538,
+      "perdida_validacion": 3.6546175479888916,
+      "ndcg_validacion": 0.006251417788513048
+    },
+    {
+      "epoca": 14,
+      "perdida_entrenamiento": 0.20044368878006935,
+      "perdida_validacion": 3.922227621078491,
+      "ndcg_validacion": 0.005849906548860945
+    },
+    {
+      "epoca": 15,
+      "perdida_entrenamiento": 0.22338485531508923,
+      "perdida_validacion": 4.992817401885986,
+      "ndcg_validacion": 0.007635578932017965
+    },
+    {
+      "epoca": 16,
+      "perdida_entrenamiento": 0.23817771486938,
+      "perdida_validacion": 4.092634201049805,
+      "ndcg_validacion": 0.00487209213624344
+    },
+    {
+      "epoca": 17,
+      "perdida_entrenamiento": 0.23757819272577763,
+      "perdida_validacion": 4.637238025665283,
+      "ndcg_validacion": 0.005364663403257008
+    },
+    {
+      "epoca": 18,
+      "perdida_entrenamiento": 0.22345839068293571,
+      "perdida_validacion": 4.3929667472839355,
+      "ndcg_validacion": 0.0
+    },
+    {
+      "epoca": 19,
+      "perdida_entrenamiento": 0.1745111607015133,
+      "perdida_validacion": 4.500716209411621,
+      "ndcg_validacion": 0.0034073873329235017
+    },
+    {
+      "epoca": 20,
+      "perdida_entrenamiento": 0.19577201642096043,
+      "perdida_validacion": 5.079240322113037,
+      "ndcg_validacion": 0.003703703703703704
+    },
+    {
+      "epoca": 21,
+      "perdida_entrenamiento": 0.168413570150733,
+      "perdida_validacion": 5.555435657501221,
+      "ndcg_validacion": 0.005881162003131098
+    },
+    {
+      "epoca": 22,
+      "perdida_entrenamiento": 0.1792607195675373,
+      "perdida_validacion": 4.893787384033203,
+      "ndcg_validacion": 0.007840924971320684
+    },
+    {
+      "epoca": 23,
+      "perdida_entrenamiento": 0.1631601545959711,
+      "perdida_validacion": 6.031692028045654,
+      "ndcg_validacion": 0.007518310146385108
+    },
+    {
+      "epoca": 24,
+      "perdida_entrenamiento": 0.1865384839475155,
+      "perdida_validacion": 6.448348522186279,
+      "ndcg_validacion": 0.00641372797680509
+    },
+    {
+      "epoca": 25,
+      "perdida_entrenamiento": 0.1814103964716196,
+      "perdida_validacion": 6.418601036071777,
+      "ndcg_validacion": 0.004196274970717272
+    },
+    {
+      "epoca": 26,
+      "perdida_entrenamiento": 0.14955622283741832,
+      "perdida_validacion": 6.7420334815979,
+      "ndcg_validacion": 0.0024691358024691358
+    },
+    {
+      "epoca": 27,
+      "perdida_entrenamiento": 0.15443957224488258,
+      "perdida_validacion": 7.056596279144287,
+      "ndcg_validacion": 0.0015950983632347891
+    },
+    {
+      "epoca": 28,
+      "perdida_entrenamiento": 0.14850518107414246,
+      "perdida_validacion": 7.259766101837158,
+      "ndcg_validacion": 0.0027520740531206066
+    },
+    {
+      "epoca": 29,
+      "perdida_entrenamiento": 0.1616147682070732,
+      "perdida_validacion": 6.622257709503174,
+      "ndcg_validacion": 0.0031711377300297117
+    },
+    {
+      "epoca": 30,
+      "perdida_entrenamiento": 0.14901114534586668,
+      "perdida_validacion": 7.793861389160156,
+      "ndcg_validacion": 0.0026673560761773145
+    },
+    {
+      "epoca": 31,
+      "perdida_entrenamiento": 0.1339066489599645,
+      "perdida_validacion": 8.246482849121094,
+      "ndcg_validacion": 0.006533369968173061
+    },
+    {
+      "epoca": 32,
+      "perdida_entrenamiento": 0.13291540648788214,
+      "perdida_validacion": 8.601290702819824,
+      "ndcg_validacion": 0.010392723677374316
+    },
+    {
+      "epoca": 33,
+      "perdida_entrenamiento": 0.13941780664026737,
+      "perdida_validacion": 9.19921875,
+      "ndcg_validacion": 0.006414714047796548
+    },
+    {
+      "epoca": 34,
+      "perdida_entrenamiento": 0.14326977543532848,
+      "perdida_validacion": 9.570695877075195,
+      "ndcg_validacion": 0.004098497006021566
+    },
+    {
+      "epoca": 35,
+      "perdida_entrenamiento": 0.14594411198049784,
+      "perdida_validacion": 8.49240779876709,
+      "ndcg_validacion": 0.003602600220584193
+    },
+    {
+      "epoca": 36,
+      "perdida_entrenamiento": 0.17615876905620098,
+      "perdida_validacion": 8.356223106384277,
+      "ndcg_validacion": 0.00849623825112358
+    },
+    {
+      "epoca": 37,
+      "perdida_entrenamiento": 0.17555355187505484,
+      "perdida_validacion": 10.028374671936035,
+      "ndcg_validacion": 0.015264497681241442
+    },
+    {
+      "epoca": 38,
+      "perdida_entrenamiento": 0.15724026969110128,
+      "perdida_validacion": 9.771547317504883,
+      "ndcg_validacion": 0.011778391380062097
+    },
+    {
+      "epoca": 39,
+      "perdida_entrenamiento": 0.1433518696576357,
+      "perdida_validacion": 8.627366065979004,
+      "ndcg_validacion": 0.005423196618165892
+    },
+    {
+      "epoca": 40,
+      "perdida_entrenamiento": 0.16542909760028124,
+      "perdida_validacion": 8.786556243896484,
+      "ndcg_validacion": 0.004818629613570301
+    },
+    {
+      "epoca": 41,
+      "perdida_entrenamiento": 0.14609955996274948,
+      "perdida_validacion": 9.004110336303711,
+      "ndcg_validacion": 0.002763486795774525
+    },
+    {
+      "epoca": 42,
+      "perdida_entrenamiento": 0.1341170882806182,
+      "perdida_validacion": 9.151230812072754,
+      "ndcg_validacion": 0.0011149259098665971
+    },
+    {
+      "epoca": 43,
+      "perdida_entrenamiento": 0.1375222522765398,
+      "perdida_validacion": 10.945916175842285,
+      "ndcg_validacion": 0.005259239184775354
+    },
+    {
+      "epoca": 44,
+      "perdida_entrenamiento": 0.1267019333317876,
+      "perdida_validacion": 11.06166934967041,
+      "ndcg_validacion": 0.005933555523436898
+    },
+    {
+      "epoca": 45,
+      "perdida_entrenamiento": 0.1314655812457204,
+      "perdida_validacion": 10.792612075805664,
+      "ndcg_validacion": 0.004726673211101361
+    },
+    {
+      "epoca": 46,
+      "perdida_entrenamiento": 0.15940046589821577,
+      "perdida_validacion": 10.734244346618652,
+      "ndcg_validacion": 0.0021855363777106263
+    },
+    {
+      "epoca": 47,
+      "perdida_entrenamiento": 0.12447144836187363,
+      "perdida_validacion": 10.40351390838623,
+      "ndcg_validacion": 0.004037388229562479
+    }
+  ],
+  "nombres_caracteristicas_usuario": [
+    "prefiere_Adventure",
+    "prefiere_Beach",
+    "prefiere_City",
+    "prefiere_Historical",
+    "prefiere_Nature",
+    "genero_masculino",
+    "adultos_estandarizado",
+    "ninos_estandarizado"
+  ],
+  "nombres_caracteristicas_destino": [
+    "type_Adventure",
+    "type_Beach",
+    "type_City",
+    "type_Historical",
+    "type_Nature",
+    "state_Goa",
+    "state_Jammu and Kashmir",
+    "state_Kerala",
+    "state_Rajasthan",
+    "state_Uttar Pradesh",
+    "besttimetovisit_Apr-Jun",
+    "besttimetovisit_Nov-Feb",
+    "besttimetovisit_Nov-Mar",
+    "besttimetovisit_Oct-Mar",
+    "besttimetovisit_Sep-Mar",
+    "popularidad_catalogo_estandarizada"
+  ],
+  "definicion_positivo": "cualquier_interaccion"
+}

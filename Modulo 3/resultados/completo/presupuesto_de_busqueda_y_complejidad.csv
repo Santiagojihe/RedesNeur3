@@ -1,0 +1,8 @@
+modelo,configuraciones_probadas,corridas_con_semillas,segundos_computo,numero_parametros_entrenables,ndcg_validacion,hiperparametros,semilla_desplegada
+vecinos_item_item,4,1,0.24170990000129677,0,0.002389896346021889,{'vecinos': 5},
+factorizacion_svd,5,1,0.21850429999904009,4000,0.00263857175635572,{'factores': 2},
+popularidad,1,1,0.0,0,0.00263857175635572,{},
+preferencias,1,1,0.0,0,0.0061913780144213,{},
+azar,1,30,0.0,0,0.005006541173615431,{},
+dos_torres,24,30,81.83018579999771,83776,0.01692082059749654,"{'dimension_embedding': 32, 'capas_ocultas': [128], 'perdida': 'bpr', 'negativos_por_positivo': 2, 'tasa_aprendizaje': 0.008298755892291959, 'decaimiento_pesos_l2': 0.0001792707758413641, 'tasa_dropout': 0.1, 'tamano_lote': 128, 'epocas_maximas': 80, 'paciencia_parada_temprana': 10, 'probabilidad_olvido_id_usuario': 0.2, 'usar_contenido': True}",1007.0
+dos_torres_sin_contenido,0,30,41.588354099985736,80704,0.015264497681241442,"{'dimension_embedding': 32, 'capas_ocultas': [128], 'perdida': 'bpr', 'negativos_por_positivo': 2, 'tasa_aprendizaje': 0.008298755892291959, 'decaimiento_pesos_l2': 0.0001792707758413641, 'tasa_dropout': 0.1, 'tamano_lote': 128, 'epocas_maximas': 80, 'paciencia_parada_temprana': 10, 'probabilidad_olvido_id_usuario': 0.2, 'usar_contenido': False}",1023.0

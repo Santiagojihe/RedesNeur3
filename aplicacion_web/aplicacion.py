@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+DIRECTORIO_MODULO3 = Path(__file__).resolve().parents[1] / "Modulo 3"  # el módulo 3 vive dentro de la carpeta "Modulo 3"
+sys.path.insert(0, str(DIRECTORIO_MODULO3))
 
 import matplotlib
 
@@ -191,14 +193,80 @@ def pestana_conduccion() -> None:
                    "debe validarse con cámaras de la flota colombiana antes de usarse (ver reporte).")
 
 
+# ==============================================================================================
+# Módulo 3
+# ==============================================================================================
+NOMBRES_TIPO_DESTINO = {"Adventure": "Aventura", "Beach": "Playa", "City": "Ciudad", "Historical": "Histórico", "Nature": "Naturaleza"}
+
+
+@st.cache_resource(show_spinner="Cargando la red de dos torres guardada...")
+def servicio_recomendacion_en_cache():
+    from modulo3_recomendacion.servicio_recomendacion import ServicioRecomendacion
+    return ServicioRecomendacion.cargar()
+
+
+def mostrar_recomendaciones(tabla: pd.DataFrame) -> None:
+    visible = tabla.rename(columns={"rango": "Posición", "DestinationID": "ID del destino", "Name": "Destino", "State": "Estado", "Type": "Tipo",
+                                    "BestTimeToVisit": "Mejor época", "puntaje": "Puntaje del modelo"})
+    visible["Tipo"] = visible["Tipo"].map(NOMBRES_TIPO_DESTINO)
+    st.dataframe(visible.round({"Puntaje del modelo": 3}), hide_index=True)
+
+
+def pestana_recomendacion() -> None:
+    from modulo3_recomendacion.servicio_recomendacion import ADVERTENCIA_SENAL, modo_modelo_disponible
+    st.header("Recomendación de destinos turísticos")
+    modo = modo_modelo_disponible()
+    if not (DIRECTORIO_MODULO3 / "modelos_entrenados" / modo / "red_dos_torres.pt").exists():
+        st.warning("No hay un modelo guardado. Ejecute primero: cd \"Modulo 3\" y python -m modulo3_recomendacion.ejecutar_experimento")
+        return
+    servicio = servicio_recomendacion_en_cache()
+    st.caption(f"Red de dos torres guardada (modo {servicio.modo}, semilla {servicio.metadatos['semilla']}, {servicio.metadatos['numero_parametros_entrenables']:,} parámetros).".replace(",", "."))
+    st.warning(ADVERTENCIA_SENAL)
+    columna_izquierda, columna_derecha = st.columns([1, 2])
+    with columna_izquierda:
+        tipo_cliente = st.radio("Tipo de cliente", ["Cliente registrado", "Cliente nuevo (solo preferencias)"])
+        k = st.slider("Número de destinos a recomendar", 1, 20, 10)
+        if tipo_cliente == "Cliente registrado":
+            usuarios = servicio.usuarios_disponibles()
+            id_usuario = st.selectbox("Cliente", usuarios["UserID"].tolist(), format_func=lambda i: f"{i} - {usuarios.set_index('UserID').loc[i, 'Name']} ({usuarios.set_index('UserID').loc[i, 'Preferences']})")
+        else:
+            preferencias = st.multiselect("Preferencias declaradas", list(NOMBRES_TIPO_DESTINO), default=["Beach"], format_func=NOMBRES_TIPO_DESTINO.get)
+            genero = st.selectbox("Género", ["Female", "Male"], format_func={"Female": "Femenino", "Male": "Masculino"}.get)
+            adultos = st.number_input("Adultos", 1, 6, 2)
+            ninos = st.number_input("Niños", 0, 6, 0)
+    with columna_derecha:
+        if tipo_cliente == "Cliente registrado":
+            historial = servicio.historial(id_usuario)
+            st.subheader("Destinos ya visitados (no se recomiendan de nuevo)")
+            st.dataframe(historial.rename(columns={"DestinationID": "ID del destino", "Name": "Destino", "State": "Estado", "Type": "Tipo"}), hide_index=True)
+            st.subheader(f"Top-{k} recomendado")
+            mostrar_recomendaciones(servicio.recomendar_usuario(id_usuario, k))
+        else:
+            if not preferencias:
+                st.info("Elija al menos una preferencia.")
+            else:
+                st.subheader(f"Top-{k} recomendado para un cliente sin historial")
+                mostrar_recomendaciones(servicio.recomendar_perfil(preferencias, genero, int(adultos), int(ninos), k))
+    ruta_metricas = DIRECTORIO_MODULO3 / "resultados" / servicio.modo / "metricas_prueba.csv"
+    if ruta_metricas.exists():
+        with st.expander("Qué tan bien recomienda (conjunto de prueba, K = 10)"):
+            metricas = pd.read_csv(ruta_metricas).query("k == 10")[["modelo", "precision", "recall", "ndcg", "cobertura", "gini_recomendaciones"]]
+            st.dataframe(metricas.round(4), hide_index=True)
+            for nombre_figura in ("fig_m3_03_metricas_contra_k.png", "fig_m3_09_semillas_independientes.png"):
+                ruta = DIRECTORIO_MODULO3 / "resultados" / ("figuras" if servicio.modo == "completo" else "figuras/demostracion") / nombre_figura
+                if ruta.exists():
+                    st.image(str(ruta))
+
+
 def pestana_inicio() -> None:
     st.title("Sistema inteligente para una empresa de transporte intermunicipal")
     st.markdown("Tres herramientas basadas en redes neuronales: **pronóstico de demanda y planeación de flota**, "
-                "**detección de conducción distractiva** y **recomendación de destinos** (módulo 3, del resto del equipo).")
+                "**detección de conducción distractiva** y **recomendación de destinos** (módulo 3).")
     for nombre, enlace in ENLACES.items():
         st.markdown(f"- [{nombre}]({enlace})")
     st.markdown("**Cómo usarla:** elige una pestaña. En *Demanda y operación* selecciona un corredor y ajusta la ocupación objetivo y el cuantil "
-                "para ver cómo cambian la flota y los conductores. En *Conducción distractiva* sube una foto y ajusta el umbral de alerta.")
+                "para ver cómo cambian la flota y los conductores. En *Conducción distractiva* sube una foto y ajusta el umbral de alerta. "
+                "En *Recomendación de destinos* elige un cliente registrado, o describe uno nuevo con sus preferencias.")
 
 
 def main() -> None:
@@ -211,7 +279,7 @@ def main() -> None:
     with pestana_3:
         pestana_conduccion()
     with pestana_4:
-        st.info("Módulo 3 (recomendación de destinos): pendiente de integración por el equipo.")
+        pestana_recomendacion()
 
 
 main()

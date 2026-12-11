@@ -79,3 +79,19 @@ modo_demostracion:                      # corrida < 2 minutos
   numero_configuraciones: 2
   numero_semillas: 2
   epocas_maximas: 6
+
+# -------------------------------------------------------------------------------------
+# Etapa 3: preguntas de negocio y figuras
+# -------------------------------------------------------------------------------------
+negocio:
+  semilla: 2026
+  repeticiones_bootstrap: 2000           # remuestreos de usuarios para los intervalos de confianza
+  nivel_confianza: 0.95
+  numero_usuarios_ejemplo: 5             # usuarios de prueba (con historial) cuyas recomendaciones se muestran una a una
+  # Política de concentración: ningún destino se recomienda más de (factor × exposición media por destino) veces.
+  tope_de_exposicion_factor: 3
+  campana:
+    destino_id: null                     # null = el destino con 0 interacciones de entrenamiento y mayor popularidad del catálogo
+    # SUPUESTOS ilustrativos (no vienen de los datos; reemplazar con cifras de la empresa):
+    costo_por_contacto_cop: 2000         # costo de enviar una recomendación/mensaje a un cliente
+    margen_por_reserva_cop: 150000       # margen que deja una reserva del destino

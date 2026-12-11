@@ -1,0 +1,100 @@
+{
+  "datos": {
+    "directorio_crudos": "Data_raw",
+    "archivos": {
+      "destinos": "Expanded_Destinations.csv",
+      "resenas": "Final_Updated_Expanded_Reviews.csv",
+      "historial": "Final_Updated_Expanded_UserHistory.csv",
+      "usuarios": "Final_Updated_Expanded_Users.csv"
+    },
+    "preferencia_a_tipo_destino": {
+      "Beaches": "Beach",
+      "Historical": "Historical",
+      "Nature": "Nature",
+      "Adventure": "Adventure",
+      "City": "City"
+    },
+    "definicion_positivo": "cualquier_interaccion",
+    "calificacion_minima_positivo": 4
+  },
+  "particion": {
+    "semilla_particion": 2026,
+    "fraccion_usuarios_nuevos": 0.15,
+    "interacciones_prueba_por_usuario": 1,
+    "interacciones_validacion_por_usuario": 1
+  },
+  "analisis": {
+    "nivel_significancia": 0.05,
+    "remuestreos_bootstrap": 2000,
+    "semilla_analisis": 2026
+  },
+  "recomendacion": {
+    "valores_de_k": [
+      1,
+      3,
+      5,
+      10,
+      20
+    ],
+    "k_principal": 10,
+    "semilla_desempate": 2026,
+    "maximo_interacciones_de_pocas": 1
+  },
+  "modelos_referencia": {
+    "rejilla_vecinos": [
+      5,
+      20,
+      50,
+      200
+    ],
+    "rejilla_factores": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "red_dos_torres": {
+    "dimension_embedding": 32,
+    "capas_ocultas": [
+      64
+    ],
+    "perdida": "bpr",
+    "negativos_por_positivo": 4,
+    "tasa_aprendizaje": 0.003,
+    "decaimiento_pesos_l2": 1e-05,
+    "tasa_dropout": 0.1,
+    "tamano_lote": 128,
+    "epocas_maximas": 80,
+    "paciencia_parada_temprana": 10,
+    "probabilidad_olvido_id_usuario": 0.2,
+    "usar_contenido": true
+  },
+  "busqueda_hiperparametros": {
+    "metodo": "aleatoria",
+    "numero_configuraciones": 24,
+    "semilla_busqueda": 2026
+  },
+  "corridas_independientes": {
+    "numero_semillas": 30,
+    "semilla_base": 1000
+  },
+  "modo_demostracion": {
+    "numero_configuraciones": 2,
+    "numero_semillas": 2,
+    "epocas_maximas": 6
+  },
+  "negocio": {
+    "semilla": 2026,
+    "repeticiones_bootstrap": 2000,
+    "nivel_confianza": 0.95,
+    "numero_usuarios_ejemplo": 5,
+    "tope_de_exposicion_factor": 3,
+    "campana": {
+      "destino_id": null,
+      "costo_por_contacto_cop": 2000,
+      "margen_por_reserva_cop": 150000
+    }
+  }
+}
