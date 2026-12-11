@@ -1,0 +1,24 @@
+{
+  "interacciones_por_particion": {
+    "entrenamiento": 904,
+    "validacion": 270,
+    "prueba": 513,
+    "prueba_usuarios_nuevos": 311
+  },
+  "usuarios_por_particion": {
+    "entrenamiento": 729,
+    "validacion": 270,
+    "prueba": 513,
+    "prueba_usuarios_nuevos": 129
+  },
+  "pares_repetidos_en_total": 0,
+  "pares_de_validacion_en_entrenamiento": 0,
+  "pares_de_prueba_en_entrenamiento": 0,
+  "pares_de_prueba_en_validacion": 0,
+  "usuarios_nuevos_con_interacciones_de_entrenamiento": 0,
+  "usuarios_nuevos_con_interacciones_de_validacion_o_prueba": 0,
+  "usuarios_de_prueba_sin_historial_de_entrenamiento": 0,
+  "usuarios_de_validacion_sin_historial_de_entrenamiento": 0,
+  "sin_fuga_de_informacion": true,
+  "verificaciones_que_fallan": []
+}
