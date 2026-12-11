@@ -104,7 +104,10 @@ operacion:
   duracion_viaje_un_sentido_horas: {VILLAVICENCIO_BOGOTA: 3.0, PEREIRA_ARMENIA: 1.0, PASTO_IPIALES: 2.0, CALI_BOGOTA: 10.0}
   tiempo_en_terminal_por_llegada_horas: 0.5    # alistamiento, abordaje y descargue (SUPUESTO)
   horas_operacion_vehiculo_por_dia: 18         # ventana de despachos 5:00-23:00 (SUPUESTO; ver distribución horaria)
-  fraccion_flota_de_reserva: 0.10              # mantenimiento y alistamiento (Res. MinTransporte 315/2013, art. 4) (SUPUESTO de tamaño)
+  # SUPUESTO de la empresa: el 10 % NO lo fija ninguna norma. La Res. MinTransporte 315/2013 solo establece que el
+  # mantenimiento es preventivo y correctivo (art. 3) y un protocolo de alistamiento (art. 4); no define cuántos
+  # vehículos de reserva debe tener una empresa. Se usa como holgura de planeación.
+  fraccion_flota_de_reserva: 0.10
   conductores:
     # Código Sustantivo del Trabajo, art. 161, modificado por la Ley 2101 de 2021: 42 h semanales desde jul-2026.
     jornada_maxima_semanal_horas: 42

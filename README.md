@@ -41,9 +41,17 @@ Los datos procesados y los modelos entrenados están en el repositorio: **nada d
 | Módulo 2, figuras (Grad-CAM, matriz de confusión, umbrales) | `python -m modulo2_conduccion.figuras_resultados_imagenes` | < 1 min |
 | Aplicación web | `streamlit run aplicacion_web/aplicacion.py` | — |
 
-**Semillas del módulo 2.** Cada configuración de la búsqueda de cada red se entrena una vez; solo la mejor configuración
-de todas (F1 macro de validación) recibe las 30 semillas. Para dar 30 semillas a cada red:
-`--fijar corridas_independientes.familias_con_semillas=todas` (duplica el tiempo de las semillas).
+**Semillas del módulo 2.** Cada configuración de la búsqueda de cada red se entrena una vez; la mejor configuración de
+**cada** red recibe las 30 semillas (1000-1029). El experimento principal entrena las semillas de la mejor red por F1 macro de
+validación (la CNN); las de la EfficientNet-B0 se corrieron aparte, sin repetir la búsqueda, y se integraron así:
+
+```bash
+python -m modulo2_conduccion.semillas_transferencia             # 30 semillas de la EfficientNet-B0 (~2 h 45 min en una GPU de 4 GB)
+python -m modulo2_conduccion.integrar_semillas_transferencia    # integra a resultados/modulo2/completo/ (con copia de seguridad)
+python -m modulo2_conduccion.figuras_resultados_imagenes
+```
+
+Con `--fijar corridas_independientes.familias_con_semillas=todas`, el experimento principal da 30 semillas a ambas redes en una sola corrida.
 
 **Reanudación del módulo 2.** La corrida completa guarda cada configuración de la búsqueda y cada semilla en
 `resultados/modulo2/completo/puntos_de_control/`; si se interrumpe, basta relanzar el mismo comando y continúa donde
@@ -79,8 +87,6 @@ python -m modulo2_conduccion.analisis_descriptivo_imagenes
 
 ## Semillas
 
-
-       hola
 
 - Semilla global de búsquedas: `2026` (`busqueda_hiperparametros.semilla_busqueda`); partición de imágenes: `2026`.
 - Corridas independientes: semillas `1000, 1001, ..., 1029` (`corridas_independientes.semilla_base` + índice).

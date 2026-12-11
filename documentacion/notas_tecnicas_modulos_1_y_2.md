@@ -115,6 +115,13 @@ Elección del cuantil: con costo c_u por pasajero no atendido y c_o por unidad d
 - Resolución 315 de 2013 del Ministerio de Transporte, art. 6: los recorridos de más de 8 horas entre origen y
   destino deben contar con un segundo conductor, y las empresas deben garantizar los descansos necesarios. **No**
   fija un número máximo de horas de conducción (verificado en el texto, normograma de Colpensiones).
+- **Reserva de flota (10 %): es un supuesto, no una norma.** La Resolución 315 de 2013 establece que el mantenimiento es
+  preventivo y correctivo (art. 3) y un protocolo de alistamiento de los vehículos (art. 4), pero no fija un porcentaje de
+  vehículos de reserva (se consultaron esos dos artículos en el normograma el 11-dic-2026; no aparece ninguno; conviene releer la resolución completa antes de entregar). El 10 % es una holgura de planeación de los autores.
+  Igual ocurre con las sillas por clase de vehículo, la ocupación objetivo, la duración de los viajes, el tiempo en terminal, el
+  ausentismo, la fracción de jornada en conducción y los costos: todos están en `modulo1_demanda.yaml` marcados como SUPUESTO.
+  Los únicos valores tomados de una norma son la jornada de 42 horas semanales (CST art. 161, Ley 2101 de 2021) y el segundo
+  conductor en recorridos de más de 8 horas (Res. 315 de 2013, art. 6).
 - Ley 51 de 1983: traslado de festivos al lunes. Decreto 1075 de 2015, art. 2.4.3.4.1: calendario académico.
 
 ### Resultados en prueba (ene-mar 2026, 9 orígenes semanales × 8 rutas, 2.096 días-ruta evaluados)
@@ -236,14 +243,13 @@ dominante en los despachos del corredor (microbús en Villavicencio, Pereira y P
   EfficientNet-B0 congelada (ImageNet).
 - (a) CNN desde cero: bloques [Conv3×3–BN–ReLU]×k + MaxPool, promedio global, dropout y capa densa.
 - (b) EfficientNet-B0 con ajuste fino (Tan y Le, 2019): nueva cabeza densa y tasa de aprendizaje de la base = factor × tasa de la cabeza.
-- **Presupuesto de búsqueda y semillas (decisión declarada).** Cada una de las 8 configuraciones de la búsqueda
-  aleatoria de cada red se entrena **una vez** (semilla 2026). La mejor configuración de todas, por F1 macro de
-  validación, se entrena con las **30 semillas** (1000-1029) y se reporta su media, desviación, mínimo y máximo. La
-  otra red se reporta con su mejor configuración de la búsqueda (una sola corrida), lo que hay que advertir al
-  compararlas: su resultado no tiene barra de variabilidad entre semillas. La razón es el costo: con 30 semillas para
-  cada red, la corrida tardaba ~4 h o más en una RTX 3060 Ti; con la regla elegida tardó 2 h 47 min (9.996 s).
-  Cambiar a 30 semillas para ambas es una línea de la configuración
-  (`corridas_independientes.familias_con_semillas: todas`).
+- **Presupuesto de búsqueda y semillas.** Cada una de las 8 configuraciones de la búsqueda aleatoria de cada red se
+  entrena **una vez** (semilla 2026). La mejor configuración de **cada** red se entrena después con las **30 semillas**
+  (1000-1029) y se reporta media, desviación, mínimo y máximo. La CNN se corrió dentro del experimento principal
+  (`ejecutar_experimento.py`, política `mejor`); las 30 semillas de la EfficientNet-B0 se corrieron después, con su mejor
+  configuración de la búsqueda, con `semillas_transferencia.py` y se integraron con `integrar_semillas_transferencia.py`
+  (hay copia de seguridad del estado anterior). En ambas redes se despliega la semilla de mayor F1 macro de **validación**.
+  Cómputo: CNN 8.763 s; EfficientNet-B0 9.905 s (búsqueda 1.144 s + 30 semillas 8.761 s, en una GPU de 4 GB).
 - Aumento de datos en GPU: rotación, recorte-escala, reflejo opcional y brillo/contraste/saturación. Precisión
   mixta, OneCycle, suavizado de etiquetas y parada temprana con la pérdida de validación.
 
@@ -254,44 +260,51 @@ Fuente: `resultados/modulo2/completo/` (`busqueda_hiperparametros.csv`, `metrica
 
 **Búsqueda (8 configuraciones por red, semilla 2026, F1 macro de validación).** CNN desde cero: mejor 0,815
 (configuración 3), cuatro configuraciones por debajo de 0,32 (tasas de aprendizaje altas que no convergen).
-EfficientNet-B0: mejor 0,780 (configuración 3), rango 0,45-0,78. Por la regla declarada, **la CNN desde cero
-recibe las 30 semillas** (`fig_m2_11`).
+EfficientNet-B0: mejor 0,780 (configuración 3), rango 0,45-0,78 (`fig_m2_11`). Ambas redes reciben luego 30 semillas
+con su mejor configuración (`fig_m2_12`).
 
-| Modelo | Parámetros entrenables | Corridas | F1 macro validación | Exactitud prueba | **F1 macro prueba** |
+| Modelo | Parámetros entrenables | Corridas | F1 macro validación (semilla desplegada) | Exactitud prueba | F1 macro prueba (semilla desplegada) |
 |---|---|---|---|---|---|
 | Regresión logística sobre embeddings (C = 0,03) | 6.405 | 7 valores de C | 0,579 | 0,662 | 0,660 |
-| CNN desde cero (semilla desplegada 1006) | 2.355.173 | 8 + 30 semillas | 0,856 | 0,835 | 0,829 |
-| **EfficientNet-B0 ajuste fino** (semilla 2026) | 4.013.953 | 8 (sin semillas) | 0,780 | **0,899** | **0,897** |
+| CNN desde cero (semilla 1006) | 2.355.173 | 8 + 30 semillas | 0,856 | 0,835 | 0,829 |
+| EfficientNet-B0 ajuste fino (semilla 1017) | 4.013.953 | 8 + 30 semillas | 0,825 | 0,871 | 0,869 |
 
-30 semillas de la CNN (1000-1029), en prueba: F1 macro **0,793 ± 0,041** (mín. 0,707, máx. 0,868); exactitud
-0,801 ± 0,039; F1 de validación 0,807 ± 0,022 (`fig_m2_12`). Cómputo: CNN 8.763 s, EfficientNet 1.144 s,
-referencia 41 s.
+30 semillas (1000-1029), media ± desviación (mín.-máx.), en prueba:
+
+| Red | F1 macro prueba | Exactitud prueba | F1 macro validación |
+|---|---|---|---|
+| CNN desde cero | 0,793 ± 0,041 (0,707-0,868) | 0,801 ± 0,039 | 0,807 ± 0,022 |
+| EfficientNet-B0 | **0,867 ± 0,019** (0,811-0,896) | 0,869 ± 0,019 | 0,784 ± 0,023 |
+
+Cómputo: CNN 8.763 s, EfficientNet 9.905 s, referencia 41 s.
 
 **Hallazgos que hay que reportar tal cual:**
-- **La elección por validación no coincide con la prueba.** La CNN ganó en validación, pero la EfficientNet
-  (una sola corrida) obtiene 0,897 en prueba, 2,6 desviaciones por encima de la media de la CNN y por encima de su
-  mejor semilla (0,868). La regla de selección se fijó antes de ver la prueba y no se cambia después de verla:
-  hacerlo sería elegir con la prueba. Se reporta la discrepancia y su causa probable.
+- **La elección por validación no coincide con la prueba.** La CNN gana en validación (0,807 frente a 0,784 en la
+  media de las semillas; 0,856 frente a 0,825 en la mejor), pero la EfficientNet obtiene en prueba 0,867 ± 0,019
+  frente a 0,793 ± 0,041 de la CNN: unos 0,07 más, con la mitad de variabilidad. Su peor semilla (0,811) supera la
+  media de la CNN. La regla de selección se fijó antes de ver la prueba y no se cambia después de verla: hacerlo
+  sería elegir con la prueba. Se reporta la discrepancia y su causa probable. (Con una sola corrida de la EfficientNet,
+  semilla 2026, se había obtenido 0,897: era una semilla favorable, cercana al máximo de las 30, 0,896.)
 - **Causa probable: la procedencia de las imágenes** (`fig_m2_13`, `tabla_m2_metricas_prueba.csv`). Por fuente, la
   F1 macro en prueba es:
 
   | Fuente (n en prueba) | CNN desde cero | EfficientNet-B0 | Regresión logística |
   |---|---|---|---|
-  | Lote 2019, 640×480 (868) | 0,919 | 0,945 | 0,702 |
-  | Fotos de celular 2024 (128) | **0,166** | **0,620** | 0,387 |
+  | Lote 2019, 640×480 (868) | 0,919 | 0,930 | 0,702 |
+  | Fotos de celular 2024 (128) | **0,166** | **0,520** | 0,387 |
   | PNG 683×384 (7) | 1,000 | 1,000 | 0,200 |
 
   La CNN aprende casi solo el lote de 2019 (la cámara fija) y en las fotos de celular rinde por debajo del azar
   (F1 macro ≈ 0,20 con 5 clases). La prueba tiene un 12,8 % de fotos de celular y la validación un 8,2 % (83 de 1.012), así que la
   validación premia a la red que más se ajusta a la cámara fija. El preentrenamiento en ImageNet le da a la
-  EfficientNet rasgos más generales. Para el caso de uso (cámaras nuevas en buses colombianos), la cifra relevante
-  es la de las fotos de celular, y ahí ningún modelo es confiable.
-- **Sesgo del ganador en la semilla desplegada.** Desplegar la semilla con mejor F1 de validación (1006: 0,856)
-  da 0,829 en prueba, por encima de la media de las semillas (0,793). La media ± desviación es la estimación
-  honesta del desempeño esperado; la cifra de la semilla desplegada es optimista.
+  EfficientNet rasgos más generales (cifras por fuente de las semillas desplegadas: CNN 1006, EfficientNet 1017). Para el caso de uso (cámaras nuevas en buses colombianos), la cifra relevante
+  es la de las fotos de celular, y ahí ningún modelo es confiable (la mejor, la EfficientNet, queda en 0,52).
+- **Semilla desplegada frente a media.** En la CNN, la semilla con mejor F1 de validación (1006: 0,856) da 0,829 en
+  prueba, por encima de la media de las semillas (0,793). En la EfficientNet, la semilla 1017 (validación 0,825) da
+  0,869, cercana a su media (0,867). La media ± desviación es la estimación honesta del desempeño esperado.
 - **Por clase** (`tabla_m2_metricas_por_clase.csv`): la clase más difícil para todos es «otros comportamientos
-  riesgosos» (F1 0,667 CNN, 0,765 EfficientNet), la más heterogénea. «Hablar por teléfono» es la más fácil (0,930 y
-  0,979). La CNN clasifica 40 de las 170 imágenes de «otros» como «conducción segura» y 16 como «giro»
+  riesgosos» (F1 0,667 CNN, 0,742 EfficientNet), la más heterogénea. «Hablar por teléfono» es la más fácil (0,930 y
+  0,974). La CNN clasifica 40 de las 170 imágenes de «otros» como «conducción segura» y 16 como «giro»
   (`fig_m2_04`, `fig_m2_07`); es el error más grave para la seguridad, porque no genera alerta.
 - **Grad-CAM** (`fig_m2_08`): en los aciertos, ambas redes miran manos, volante y teléfono. En los errores con
   fotos de celular, la CNN se activa sobre el fondo (techo y ventanas del bus), señal de que no encontró el rasgo
@@ -318,6 +331,71 @@ operador.
   y x'' = clip(c_s(c_c(b·x' − m) + m) ...) para brillo b, contraste c_c y saturación c_s.
 - Grad-CAM (Selvaraju et al., 2017): α_k^c = (1/Z) Σ_{i,j} ∂y^c/∂A^k_{ij}; L^c = ReLU(Σ_k α_k^c A^k).
 - Alerta: P(alerta|x) = p_escribir + p_hablar + p_otros; costo = FA + k·FN por cada 1.000 imágenes.
+
+### Preguntas de negocio del módulo 2 (generalización y medidas preventivas)
+
+La pregunta 1 (política de alertas, agrupación de clases y umbral) está en «Política de alertas», más arriba.
+
+#### Pregunta 2. Generalización a una flota colombiana
+
+Los datos de este trabajo no representan una flota colombiana: el 91 % de las imágenes (6.629 de 7.276 legibles) viene de un único
+lote de 2019 con cámara fija lateral y solo el 6,4 % (464) son fotos de celular de 2024 (`tabla_m2_imagenes_por_clase_fuente_y_particion.csv`).
+Por eso las siguientes son **hipótesis**, no resultados, y la primera tiene respaldo en nuestras propias métricas.
+
+**Hipótesis sobre cómo cambiaría el desempeño**
+1. *Cambio de cámara y de posición.* Es la hipótesis mejor respaldada. Cuando la fuente deja de ser la cámara fija del lote de 2019, el F1 macro
+   en prueba cae de 0,919 a 0,166 en la CNN y de 0,930 a 0,520 en la EfficientNet-B0 (`fig_m2_13`; 128 imágenes de celular en prueba). Una cámara
+   instalada en un bus colombiano será una tercera fuente, distinta de las dos, y es razonable esperar una caída del mismo tipo. La CNN, que
+   aprendió casi solo la cámara fija, debería degradarse más que la red preentrenada.
+2. *Iluminación.* El conjunto casi no cubre conducción nocturna, contraluz ni reflejos en los vidrios; la operación intermunicipal colombiana tiene
+   viajes de madrugada y de noche. Se esperan más errores, probablemente más distracciones no detectadas.
+3. *Vehículo, conductor y entorno.* Tipo de bus o buseta, posición del volante respecto de la cámara, uniformes, gafas, gorras, tonos de piel y tamaño de
+   las manos pueden diferir de los del conjunto. Se desconoce si el desempeño es parejo entre subgrupos; no hay datos para afirmarlo.
+4. *Comportamientos locales.* Una conducta como sostener el teléfono contra el hombro o apoyarlo en el tablero puede no parecerse a las que vio el modelo
+   en «escribir» o «hablar», y caer en «otros», que ya es la clase más difícil.
+5. *Calibración del umbral.* Si las probabilidades cambian con la fuente, el umbral de 0,2 elegido aquí (116,7 falsas alarmas y 18,9 distracciones
+   no detectadas por cada 1.000 imágenes) dejaría de ser el de mínimo costo y habría que recalcularlo con datos locales.
+
+**Cómo validarlo antes de una implementación real**
+1. *Datos locales.* Recolectar y etiquetar un conjunto propio en buses de la empresa (con autorización y finalidad informada, Ley 1581 de 2012),
+   que cubra día y noche, los tipos de vehículo y varios conductores, y que se mantenga separado: nada de ese conjunto se usa para entrenar la primera
+   evaluación. La partición debe ser por conductor y por vehículo, para no repetir la fuga de información que ya encontramos en este trabajo.
+2. *Evaluación sin reentrenar.* Medir el modelo actual sobre ese conjunto y reportar exactitud, F1 macro, la matriz de confusión y las falsas alarmas y
+   distracciones no detectadas por cada 1.000 imágenes, **por subgrupo** (día/noche, tipo de vehículo, conductor, cámara).
+3. *Ajuste fino con datos locales* y nueva evaluación en un conjunto aún no visto. Comparar con el modelo sin ajustar para saber cuánto aportan los datos locales.
+4. *Piloto en sombra.* Instalar el sistema en pocos vehículos sin que emita alertas al conductor, y comparar sus detecciones con una revisión humana de los
+   eventos. Es la única forma de medir falsas alarmas en operación real sin generar fatiga de alertas.
+5. *Criterios de aprobación fijados antes de ver los resultados.* La empresa define la sensibilidad mínima exigida para distracciones y el máximo
+   tolerable de falsas alarmas (es decir, el costo relativo *k* de la política de alertas) y no se despliega si no se cumplen, en ningún subgrupo
+   relevante.
+6. *Monitoreo posterior.* Revisar periódicamente una muestra de eventos etiquetados por personas para detectar deriva (cambios de cámara, de conductores o de rutas).
+
+#### Pregunta 3. Medidas preventivas
+
+**Qué dicen los datos.** Las cifras siguientes salen de las tablas del módulo; hay que leerlas con cuidado:
+- *Frecuencia de las clases.* En el conjunto, «escribir en el teléfono» (1.561 imágenes, 21,5 %) y «hablar por teléfono» (1.513, 20,8 %) son, junto con «otros
+  comportamientos riesgosos» (1.184, 16,3 %), las tres clases con alerta: suman el 58,5 % de las 7.276 imágenes legibles. **Esa proporción refleja cómo se
+  armó el conjunto, no cuán frecuente es cada conducta en la operación real**, así que no sirve para estimar prevalencia en una flota. Sí indica que el uso
+  del teléfono (escribir y hablar) es la conducta distractora más representada.
+- *Errores del modelo.* La clase más difícil es «otros comportamientos riesgosos». Con la CNN, 56 de sus 170 imágenes de prueba (33 %) se clasifican como
+  «conducción segura» (40) o «giro» (16), es decir, sin alerta; con la EfficientNet-B0 son 27 (16 %). La EfficientNet, en cambio, clasifica como «conducción segura» 22 de
+  las 197 imágenes de «escribir en el teléfono» (11 %), frente a 7 de la CNN. Ningún modelo detecta todo, y los errores no son iguales entre redes.
+- *Falsas alarmas.* Con el umbral de 0,2 son unas 12 por cada 100 imágenes, lo que en operación puede llevar a que los conductores ignoren las alertas.
+
+**Medidas recomendadas, además de la alerta** (son recomendaciones razonadas, no resultados medidos con este modelo):
+1. *Política y capacitación sobre el teléfono.* Prohibición clara de usar el teléfono manejando, capacitación específica y soportes de teléfono con manos libres. Es la conducta
+   más representada en los datos.
+2. *Reglas operativas.* Modo «no molestar» para los dispositivos de la empresa mientras el vehículo está en movimiento, y revisión de los procedimientos de despacho
+   para que el conductor no necesite atender mensajes o llamadas en ruta.
+3. *Fatiga y jornada.* Muchas conductas de «otros» (somnolencia, mirar hacia atrás) pueden asociarse con cansancio. Se conecta con el módulo 1: respetar la jornada, los
+   descansos y el segundo conductor en recorridos de más de 8 horas (Res. 315 de 2013, art. 6), y revisar los turnos en los corredores largos.
+4. *Revisión humana de los eventos.* Las alertas deben servir para prevenir y capacitar, no para sancionar de forma automática. Un supervisor debe revisar los eventos antes de
+   cualquier consecuencia para el conductor, sobre todo porque el modelo comete errores en las clases ambiguas.
+5. *No depender de una sola barrera.* Dado que parte de las distracciones no se detecta, combinar la cámara con otras medidas (mantenimiento de los vehículos,
+   revisión de la ruta, retroalimentación periódica al conductor) y registrar las causas de los incidentes.
+6. *Mejorar el sistema con los errores.* Etiquetar las imágenes que el modelo falla en operación (en especial «otros» y «escribir») y reentrenar con ellas;
+   ajustar el umbral con los costos reales para evitar la fatiga de alertas.
+7. *Privacidad desde el diseño.* Inferencia en el vehículo, sin guardar imágenes salvo eventos de alerta, retención limitada y acceso restringido (ver ética).
 
 ---
 

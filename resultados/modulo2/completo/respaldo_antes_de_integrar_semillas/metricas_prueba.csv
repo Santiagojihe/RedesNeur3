@@ -1,0 +1,13 @@
+modelo,exactitud,f1_macro,subconjunto,numero_imagenes
+regresion_logistica_sobre_embeddings,0.6620139581256231,0.6604532496628925,,
+regresion_logistica_sobre_embeddings,0.7073732718894009,0.7024927833055629,fuente=640x480_lote_2019,868.0
+regresion_logistica_sobre_embeddings,0.3671875,0.3874966158369715,fuente=celular_2024,128.0
+regresion_logistica_sobre_embeddings,0.42857142857142855,0.19999999999999998,fuente=png_683x384_lote_2019,7.0
+red_convolucional_desde_cero,0.8354935194416749,0.8288437086007324,,
+red_convolucional_desde_cero,0.9262672811059908,0.919117628884362,fuente=640x480_lote_2019,868.0
+red_convolucional_desde_cero,0.2109375,0.16649727084509694,fuente=celular_2024,128.0
+red_convolucional_desde_cero,1.0,1.0,fuente=png_683x384_lote_2019,7.0
+red_transferencia_efficientnet_b0,0.8993020937188435,0.8969774937355229,,
+red_transferencia_efficientnet_b0,0.9481566820276498,0.9445668074389285,fuente=640x480_lote_2019,868.0
+red_transferencia_efficientnet_b0,0.5625,0.6200296857096151,fuente=celular_2024,128.0
+red_transferencia_efficientnet_b0,1.0,1.0,fuente=png_683x384_lote_2019,7.0
