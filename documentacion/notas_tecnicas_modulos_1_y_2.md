@@ -241,10 +241,69 @@ dominante en los despachos del corredor (microbús en Villavicencio, Pereira y P
   validación, se entrena con las **30 semillas** (1000-1029) y se reporta su media, desviación, mínimo y máximo. La
   otra red se reporta con su mejor configuración de la búsqueda (una sola corrida), lo que hay que advertir al
   compararlas: su resultado no tiene barra de variabilidad entre semillas. La razón es el costo: con 30 semillas para
-  cada red, la corrida pasaba de ~2,5 h a ~4 h en una RTX 3060 Ti. Cambiar a 30 semillas para ambas es una línea
-  de la configuración (`corridas_independientes.familias_con_semillas: todas`).
+  cada red, la corrida tardaba ~4 h o más en una RTX 3060 Ti; con la regla elegida tardó 2 h 47 min (9.996 s).
+  Cambiar a 30 semillas para ambas es una línea de la configuración
+  (`corridas_independientes.familias_con_semillas: todas`).
 - Aumento de datos en GPU: rotación, recorte-escala, reflejo opcional y brillo/contraste/saturación. Precisión
   mixta, OneCycle, suavizado de etiquetas y parada temprana con la pérdida de validación.
+
+### Resultados (validación 1.012 imágenes, prueba 1.003 imágenes)
+
+Fuente: `resultados/modulo2/completo/` (`busqueda_hiperparametros.csv`, `metricas_por_semilla.csv`,
+`metricas_prueba.csv`, `metricas_por_clase_prueba.csv`, `analisis_umbral_alertas.csv`) y las tablas `tabla_m2_*`.
+
+**Búsqueda (8 configuraciones por red, semilla 2026, F1 macro de validación).** CNN desde cero: mejor 0,815
+(configuración 3), cuatro configuraciones por debajo de 0,32 (tasas de aprendizaje altas que no convergen).
+EfficientNet-B0: mejor 0,780 (configuración 3), rango 0,45-0,78. Por la regla declarada, **la CNN desde cero
+recibe las 30 semillas** (`fig_m2_11`).
+
+| Modelo | Parámetros entrenables | Corridas | F1 macro validación | Exactitud prueba | **F1 macro prueba** |
+|---|---|---|---|---|---|
+| Regresión logística sobre embeddings (C = 0,03) | 6.405 | 7 valores de C | 0,579 | 0,662 | 0,660 |
+| CNN desde cero (semilla desplegada 1006) | 2.355.173 | 8 + 30 semillas | 0,856 | 0,835 | 0,829 |
+| **EfficientNet-B0 ajuste fino** (semilla 2026) | 4.013.953 | 8 (sin semillas) | 0,780 | **0,899** | **0,897** |
+
+30 semillas de la CNN (1000-1029), en prueba: F1 macro **0,793 ± 0,041** (mín. 0,707, máx. 0,868); exactitud
+0,801 ± 0,039; F1 de validación 0,807 ± 0,022 (`fig_m2_12`). Cómputo: CNN 8.763 s, EfficientNet 1.144 s,
+referencia 41 s.
+
+**Hallazgos que hay que reportar tal cual:**
+- **La elección por validación no coincide con la prueba.** La CNN ganó en validación, pero la EfficientNet
+  (una sola corrida) obtiene 0,897 en prueba, 2,6 desviaciones por encima de la media de la CNN y por encima de su
+  mejor semilla (0,868). La regla de selección se fijó antes de ver la prueba y no se cambia después de verla:
+  hacerlo sería elegir con la prueba. Se reporta la discrepancia y su causa probable.
+- **Causa probable: la procedencia de las imágenes** (`fig_m2_13`, `tabla_m2_metricas_prueba.csv`). Por fuente, la
+  F1 macro en prueba es:
+
+  | Fuente (n en prueba) | CNN desde cero | EfficientNet-B0 | Regresión logística |
+  |---|---|---|---|
+  | Lote 2019, 640×480 (868) | 0,919 | 0,945 | 0,702 |
+  | Fotos de celular 2024 (128) | **0,166** | **0,620** | 0,387 |
+  | PNG 683×384 (7) | 1,000 | 1,000 | 0,200 |
+
+  La CNN aprende casi solo el lote de 2019 (la cámara fija) y en las fotos de celular rinde por debajo del azar
+  (F1 macro ≈ 0,20 con 5 clases). La prueba tiene un 12,8 % de fotos de celular y la validación un 8,2 % (83 de 1.012), así que la
+  validación premia a la red que más se ajusta a la cámara fija. El preentrenamiento en ImageNet le da a la
+  EfficientNet rasgos más generales. Para el caso de uso (cámaras nuevas en buses colombianos), la cifra relevante
+  es la de las fotos de celular, y ahí ningún modelo es confiable.
+- **Sesgo del ganador en la semilla desplegada.** Desplegar la semilla con mejor F1 de validación (1006: 0,856)
+  da 0,829 en prueba, por encima de la media de las semillas (0,793). La media ± desviación es la estimación
+  honesta del desempeño esperado; la cifra de la semilla desplegada es optimista.
+- **Por clase** (`tabla_m2_metricas_por_clase.csv`): la clase más difícil para todos es «otros comportamientos
+  riesgosos» (F1 0,667 CNN, 0,765 EfficientNet), la más heterogénea. «Hablar por teléfono» es la más fácil (0,930 y
+  0,979). La CNN clasifica 40 de las 170 imágenes de «otros» como «conducción segura» y 16 como «giro»
+  (`fig_m2_04`, `fig_m2_07`); es el error más grave para la seguridad, porque no genera alerta.
+- **Grad-CAM** (`fig_m2_08`): en los aciertos, ambas redes miran manos, volante y teléfono. En los errores con
+  fotos de celular, la CNN se activa sobre el fondo (techo y ventanas del bus), señal de que no encontró el rasgo
+  aprendido en la cámara fija.
+
+**Política de alertas** (CNN desplegada, que es la elegida por la regla; `fig_m2_05`, `tabla_m2_umbral_alertas.csv`).
+Se alerta si P(escribir) + P(hablar) + P(otros) ≥ umbral. Con un costo de 5 falsas alarmas por cada distracción no
+detectada, el umbral de mínimo costo es **0,2**: 116,7 falsas alarmas y 18,9 distracciones no detectadas por cada
+1.000 imágenes (costo relativo 211). Con el umbral ingenuo de 0,5 serían 40,9 y 85,7 (costo 470). El umbral bajo
+reduce mucho las distracciones no detectadas, a cambio de unas 12 falsas alarmas por cada 100 imágenes, lo que en
+operación produce fatiga de alertas (ver la sección de ética). El costo relativo 5 es un supuesto que debe fijar el
+operador.
 
 ### Fundamentación matemática (resumen)
 
@@ -321,6 +380,12 @@ asistente de IA (Claude) durante el desarrollo y que se detectó con evidencia.
    conductores en Dhaka», siguiendo el artículo. *Evidencia:* metadatos (resolución, EXIF, fecha de archivo,
    patrón de nombre): el 91 % son 640×480 de 2019 sin EXIF y ninguna tiene los 400×600 px declarados.
    *Lección:* contrastar la documentación de un conjunto con un inventario de sus archivos.
+6. **Código / rendimiento (módulo 2).** La IA activó el formato de memoria `channels_last` en el modelo y en los
+   lotes «para acelerar» el entrenamiento con precisión mixta, una recomendación general de la documentación de
+   PyTorch. *Sospecha:* la demostración del módulo 2 tardaba 187 s y cada lote de 64 imágenes 0,87 s.
+   *Evidencia:* medición aislada con torch 2.14 + CUDA 13.0 en la RTX 3060 Ti: 0,99 s por lote con `channels_last`
+   frente a 0,10 s sin él. *Corrección:* se quitó; la demostración bajó a 45 s. *Lección:* medir antes de aplicar
+   una optimización «conocida»; depende de la versión de la librería y del hardware.
 
 (Para cumplir el enunciado, cada integrante debe completar estos hallazgos con el texto literal de la respuesta de
 la IA, tomado del historial de la conversación, y añadir al menos un hallazgo del módulo 3.)

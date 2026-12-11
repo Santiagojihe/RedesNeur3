@@ -172,14 +172,24 @@ def main() -> None:
 
     # Comparación entre semillas
     figura, eje = plt.subplots(figsize=(8, 5))
-    familias = list(semillas["familia"].drop_duplicates())
-    eje.boxplot([semillas.loc[semillas["familia"] == f, "prueba_f1_macro"] for f in familias], showmeans=True)
+    familias_con_semillas = list(semillas["familia"].drop_duplicates())
+    eje.boxplot([semillas.loc[semillas["familia"] == f, "prueba_f1_macro"] for f in familias_con_semillas], showmeans=True)
     nombre_por_familia = {"desde_cero": "CNN desde cero", "transferencia": "EfficientNet-B0 ajuste fino"}
-    eje.set_xticks(range(1, len(familias) + 1), [f"{nombre_por_familia[f]}\n({(semillas['familia'] == f).sum()} semillas)" for f in familias])
-    f1_referencia = metricas[(metricas["modelo"] == "regresion_logistica_sobre_embeddings") & metricas["subconjunto"].isna()]["f1_macro"].iloc[0]
+    modelo_por_familia = {"desde_cero": "red_convolucional_desde_cero", "transferencia": "red_transferencia_efficientnet_b0"}
+    metricas_globales = metricas[metricas["subconjunto"].isna()].set_index("modelo")["f1_macro"]
+    etiquetas_eje_x = [f"{nombre_por_familia[f]}\n({(semillas['familia'] == f).sum()} semillas)" for f in familias_con_semillas]
+    # Las familias que no ganaron la búsqueda se entrenaron una sola vez: se muestran como un punto, no como caja.
+    familias_sin_semillas = [f for f in nombre_por_familia if f not in familias_con_semillas and modelo_por_familia[f] in metricas_globales.index]
+    for posicion, familia in enumerate(familias_sin_semillas, start=len(familias_con_semillas) + 1):
+        f1_corrida_unica = metricas_globales[modelo_por_familia[familia]]
+        eje.scatter([posicion], [f1_corrida_unica], marker="D", s=60, color="tab:orange", zorder=3)
+        eje.annotate(f"{f1_corrida_unica:.3f}", (posicion, f1_corrida_unica), textcoords="offset points", xytext=(10, -3), fontsize=8)
+        etiquetas_eje_x.append(f"{nombre_por_familia[familia]}\n(1 corrida, sin semillas)")
+    eje.set_xticks(range(1, len(etiquetas_eje_x) + 1), etiquetas_eje_x)
+    f1_referencia = metricas_globales["regresion_logistica_sobre_embeddings"]
     eje.axhline(f1_referencia, ls="--", color="grey", label=f"Regresión logística (embeddings): {f1_referencia:.3f}")
     eje.set_ylabel("F1 macro en prueba")
-    eje.set_title("Variabilidad entre semillas frente al modelo de referencia. Fuente: elaboración propia.", fontsize=9)
+    eje.set_title("F1 macro en prueba por semilla frente a la corrida única y la referencia.\nFuente: elaboración propia.", fontsize=9)
     eje.legend(fontsize=8)
     eje.grid(alpha=0.3)
     guardar(figura, "fig_m2_12_comparacion_semillas.png", directorio_figuras)

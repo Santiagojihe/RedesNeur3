@@ -1,0 +1,82 @@
+{
+  "familia": "transferencia",
+  "hiperparametros": {
+    "arquitectura_preentrenada": "efficientnet_b0",
+    "capas_descongeladas": "todas",
+    "tasa_dropout": 0.2,
+    "decaimiento_pesos_l2": 0.00013237460769173929,
+    "optimizador": "adam",
+    "tasa_aprendizaje": 0.00013088642858893917,
+    "factor_tasa_aprendizaje_base": 1.0,
+    "tamano_lote": 32,
+    "epocas_maximas": 15,
+    "paciencia_parada_temprana": 4,
+    "suavizado_etiquetas": 0.05,
+    "aumento_datos": {
+      "rotacion_maxima_grados": 8,
+      "escala_minima_recorte": 0.75,
+      "probabilidad_reflejo_horizontal": 0.5,
+      "intensidad_color": 0.4
+    }
+  },
+  "semilla": 2026,
+  "clases": [
+    "conduccion_segura",
+    "giro",
+    "escribir_en_telefono",
+    "hablar_por_telefono",
+    "otros_comportamientos_riesgosos"
+  ],
+  "mejor_epoca": 10,
+  "historial": {
+    "perdida_entrenamiento": [
+      1.529761194208461,
+      0.7659689639825101,
+      0.4022774043769307,
+      0.35272426382939276,
+      0.31867569959156866,
+      0.30085988445577455,
+      0.2835699882463819,
+      0.27504500578483504,
+      0.2713848971647583,
+      0.26341612605037085,
+      0.25879018559607236,
+      0.25674958972621836,
+      0.2550462809772098,
+      0.25423575126837017
+    ],
+    "perdida_validacion": [
+      1.45394123966986,
+      0.7333602057144105,
+      0.6792728137593025,
+      0.6911101039690463,
+      0.7074648966431146,
+      0.6676084231953376,
+      0.6758563678726377,
+      0.6513926012242736,
+      0.6759700775146484,
+      0.6488177955386196,
+      0.6555016634492535,
+      0.7652643810619008,
+      0.6592431973091698,
+      0.7044282298785425
+    ],
+    "exactitud_validacion": [
+      0.4308300395256917,
+      0.6986166007905138,
+      0.7687747035573123,
+      0.733201581027668,
+      0.7549407114624506,
+      0.7509881422924901,
+      0.7658102766798419,
+      0.782608695652174,
+      0.7776679841897233,
+      0.782608695652174,
+      0.7865612648221344,
+      0.7648221343873518,
+      0.7796442687747036,
+      0.7776679841897233
+    ]
+  },
+  "numero_parametros_entrenables": 4013953
+}

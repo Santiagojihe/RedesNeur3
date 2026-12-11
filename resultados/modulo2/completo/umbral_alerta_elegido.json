@@ -1,0 +1,7 @@
+{
+  "modelo": "red_convolucional_desde_cero",
+  "umbral_de_minimo_costo": 0.2,
+  "costo_relativo_distraccion_no_detectada": 5.0,
+  "falsas_alarmas_por_1000": 116.65004985044865,
+  "no_detectadas_por_1000": 18.943170488534395
+}

@@ -37,7 +37,7 @@ Los datos procesados y los modelos entrenados están en el repositorio: **nada d
 | Módulo 1, completo (24 configuraciones por familia + 30 semillas) | `python -m modulo1_demanda.ejecutar_experimento` | ~15 min (GPU) |
 | Módulo 1, preguntas de negocio y figuras | `python -m modulo1_demanda.preguntas_negocio_y_figuras` | < 1 min |
 | Módulo 2, demostración | `python -m modulo2_conduccion.ejecutar_experimento --modo demostracion` | ~45 s (GPU) |
-| Módulo 2, completo (8 configuraciones por red, una corrida cada una + 30 semillas de la mejor) | `python -m modulo2_conduccion.ejecutar_experimento` | ~2,5 h (GPU) |
+| Módulo 2, completo (8 configuraciones por red, una corrida cada una + 30 semillas de la mejor) | `python -m modulo2_conduccion.ejecutar_experimento` | ~2 h 50 min (RTX 3060 Ti; depende de qué red gane la búsqueda) |
 | Módulo 2, figuras (Grad-CAM, matriz de confusión, umbrales) | `python -m modulo2_conduccion.figuras_resultados_imagenes` | < 1 min |
 | Aplicación web | `streamlit run aplicacion_web/aplicacion.py` | — |
 
