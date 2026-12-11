@@ -11,7 +11,9 @@ Modelos: (0) regresión logística multinomial sobre embeddings de EfficientNet-
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import shutil
 import time
 
 import joblib
@@ -33,6 +35,46 @@ from utilidades_comunes.semillas import lista_de_semillas_independientes
 NOMBRE_SECCION_POR_FAMILIA = {"desde_cero": "red_desde_cero", "transferencia": "red_transferencia"}
 NOMBRE_MODELO_POR_FAMILIA = {"desde_cero": "red_convolucional_desde_cero", "transferencia": "red_transferencia_efficientnet_b0"}
 NOMBRE_MODELO_REFERENCIA = "regresion_logistica_sobre_embeddings"
+
+
+# ==============================================================================================
+# Puntos de control: la corrida completa dura varias horas; si se interrumpe, al relanzarla se
+# reanuda desde la última configuración o semilla terminada, sin repetir trabajo.
+# ==============================================================================================
+def preparar_directorio_puntos_de_control(directorio_resultados, configuracion: dict, reiniciar: bool):
+    """Devuelve el directorio de puntos de control. Se vacía si se pide reiniciar o si la configuración cambió."""
+    directorio_puntos = directorio_resultados / "puntos_de_control"
+    huella_configuracion = hashlib.sha256(json.dumps(configuracion, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    archivo_huella = directorio_puntos / "huella_configuracion.txt"
+    huella_guardada = archivo_huella.read_text(encoding="utf-8").strip() if archivo_huella.exists() else None
+    if directorio_puntos.exists() and (reiniciar or huella_guardada != huella_configuracion):
+        motivo = "se pidió reiniciar" if reiniciar else "la configuración cambió"
+        print(f"  Puntos de control descartados ({motivo}).")
+        shutil.rmtree(directorio_puntos)
+    asegurar_directorio(directorio_puntos)
+    archivo_huella.write_text(huella_configuracion, encoding="utf-8")
+    return directorio_puntos
+
+
+def leer_registros_jsonl(ruta_archivo) -> list[dict]:
+    if not ruta_archivo.exists():
+        return []
+    with open(ruta_archivo, encoding="utf-8") as archivo:
+        return [json.loads(linea) for linea in archivo if linea.strip()]
+
+
+def agregar_registro_jsonl(ruta_archivo, registro: dict) -> None:
+    with open(ruta_archivo, "a", encoding="utf-8") as archivo:
+        archivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
+        archivo.flush()
+
+
+def guardar_modelo_desplegado(resultado: dict, clases: list[str], directorio_modelos, nombre_modelo: str) -> None:
+    torch.save(resultado["modelo"].state_dict(), directorio_modelos / f"{nombre_modelo}.pt")
+    with open(directorio_modelos / f"{nombre_modelo}.json", "w", encoding="utf-8") as archivo:
+        json.dump({"familia": resultado["familia"], "hiperparametros": resultado["hiperparametros"], "semilla": resultado["semilla"], "clases": clases,
+                   "mejor_epoca": resultado["mejor_epoca"], "historial": resultado["historial"],
+                   "numero_parametros_entrenables": resultado["numero_parametros_entrenables"]}, archivo, ensure_ascii=False, indent=2)
 
 
 def preparar_datos(configuracion: dict, fraccion_entrenamiento: float = 1.0) -> dict:
@@ -88,20 +130,31 @@ def entrenar(datos, familia, hiperparametros, semilla, configuracion):
                                  configuracion["datos"]["lado_imagen_entrada_px"])
 
 
-def buscar_hiperparametros(datos, configuracion, familia, numero_configuraciones, epocas_maximas):
+def buscar_hiperparametros(datos, configuracion, familia, numero_configuraciones, epocas_maximas, directorio_puntos):
     generador_aleatorio = np.random.default_rng(configuracion["busqueda_hiperparametros"]["semilla_busqueda"] + (0 if familia == "desde_cero" else 1))
     configuracion_base = dict(configuracion[NOMBRE_SECCION_POR_FAMILIA[familia]])
     if epocas_maximas is not None:
         configuracion_base["epocas_maximas"] = epocas_maximas
+    archivo_puntos = directorio_puntos / f"busqueda_{familia}.jsonl"
+    registros_guardados = {registro["indice_configuracion"]: registro for registro in leer_registros_jsonl(archivo_puntos)}
     registros = []
     for indice in range(numero_configuraciones):
+        # Se muestrea siempre, aunque la configuración ya esté hecha, para que la secuencia aleatoria sea la misma al reanudar.
         hiperparametros = configuracion_base if indice == 0 else muestrear_configuracion_imagenes(familia, generador_aleatorio, configuracion_base)
+        hiperparametros_json = json.dumps(hiperparametros, ensure_ascii=False, sort_keys=True)
+        guardado = registros_guardados.get(indice)
+        if guardado is not None and guardado["hiperparametros_json"] == hiperparametros_json:
+            registros.append({**guardado, "_hiperparametros": hiperparametros})
+            print(f"  [{familia}] configuración {indice + 1}/{numero_configuraciones}: F1 macro validación={guardado['f1_macro_validacion']:.3f} (reanudada)")
+            continue
         resultado = entrenar(datos, familia, hiperparametros, configuracion["busqueda_hiperparametros"]["semilla_busqueda"], configuracion)
         f1_validacion = f1_macro_validacion(resultado["modelo"], datos)
-        registros.append({"familia": familia, "indice_configuracion": indice, "f1_macro_validacion": f1_validacion,
-                          "perdida_validacion": resultado["mejor_perdida_validacion"], "mejor_epoca": resultado["mejor_epoca"],
-                          "segundos_entrenamiento": resultado["segundos_entrenamiento"], "numero_parametros_entrenables": resultado["numero_parametros_entrenables"],
-                          "hiperparametros_json": json.dumps(hiperparametros, ensure_ascii=False), "_hiperparametros": hiperparametros})
+        registro = {"familia": familia, "indice_configuracion": indice, "f1_macro_validacion": f1_validacion,
+                    "perdida_validacion": resultado["mejor_perdida_validacion"], "mejor_epoca": resultado["mejor_epoca"],
+                    "segundos_entrenamiento": resultado["segundos_entrenamiento"], "numero_parametros_entrenables": resultado["numero_parametros_entrenables"],
+                    "hiperparametros_json": hiperparametros_json}
+        agregar_registro_jsonl(archivo_puntos, registro)
+        registros.append({**registro, "_hiperparametros": hiperparametros})
         print(f"  [{familia}] configuración {indice + 1}/{numero_configuraciones}: F1 macro validación={f1_validacion:.3f} "
               f"(época {resultado['mejor_epoca']}, {resultado['segundos_entrenamiento']:.0f} s)")
         del resultado
@@ -115,6 +168,8 @@ def main() -> None:
     analizador.add_argument("--modo", choices=["completo", "demostracion"], default="completo")
     analizador.add_argument("--omitir_busqueda", action="store_true")
     analizador.add_argument("--familias", nargs="+", default=["desde_cero", "transferencia"], choices=["desde_cero", "transferencia"])
+    analizador.add_argument("--reiniciar", action="store_true",
+                            help="Descarta los puntos de control y repite todo (el modo demostración siempre empieza de cero).")
     argumentos = analizador.parse_args()
     configuracion = configuracion_desde_argumentos(argumentos)
     inicio_total = time.perf_counter()
@@ -127,6 +182,7 @@ def main() -> None:
     directorio_modelos = asegurar_directorio(DIRECTORIO_MODELOS_ENTRENADOS / "modulo2" / argumentos.modo)
     with open(directorio_resultados / "configuracion_usada.json", "w", encoding="utf-8") as archivo:
         json.dump(configuracion, archivo, ensure_ascii=False, indent=2)
+    directorio_puntos = preparar_directorio_puntos_de_control(directorio_resultados, configuracion, argumentos.reiniciar or es_demostracion)
 
     print("== 1. Datos (partición sin fuga) ==")
     datos = preparar_datos(configuracion, parametros_demo["fraccion_datos_entrenamiento"] if es_demostracion else 1.0)
@@ -151,40 +207,56 @@ def main() -> None:
         else:
             numero_configuraciones = parametros_demo["numero_configuraciones_por_familia"] if es_demostracion else \
                 configuracion["busqueda_hiperparametros"][f"numero_configuraciones_{familia}"]
-            hiperparametros_finales, registros_busqueda = buscar_hiperparametros(datos, configuracion, familia, numero_configuraciones, epocas_maximas)
+            hiperparametros_finales, registros_busqueda = buscar_hiperparametros(datos, configuracion, familia, numero_configuraciones, epocas_maximas, directorio_puntos)
         registros_busqueda_todos += [{k: v for k, v in registro.items() if k != "_hiperparametros"} for registro in registros_busqueda]
 
         print(f"== 4. {numero_semillas} semillas con la configuración final: {familia} ==")
-        mejor = None
-        for semilla in lista_de_semillas_independientes(numero_semillas, configuracion["corridas_independientes"]["semilla_base"]):
-            resultado = entrenar(datos, familia, hiperparametros_finales, semilla, configuracion)
-            probabilidades_prueba = predecir_probabilidades(resultado["modelo"], datos["prueba"]["imagenes"])
-            f1_validacion = f1_macro_validacion(resultado["modelo"], datos)
-            metricas_prueba = metricas_clasificacion(etiquetas_prueba, probabilidades_prueba, clases)
-            registros_semillas.append({"familia": familia, "semilla": semilla, "f1_macro_validacion": f1_validacion, "mejor_epoca": resultado["mejor_epoca"],
-                                       "segundos_entrenamiento": resultado["segundos_entrenamiento"],
-                                       "prueba_exactitud": metricas_prueba["exactitud"], "prueba_f1_macro": metricas_prueba["f1_macro"]})
-            print(f"  [{familia}] semilla {semilla}: F1 macro validación={f1_validacion:.3f}  prueba: exactitud={metricas_prueba['exactitud']:.3f} "
-                  f"F1 macro={metricas_prueba['f1_macro']:.3f}  ({resultado['segundos_entrenamiento']:.0f} s)")
-            if mejor is None or f1_validacion > mejor["f1_validacion"]:  # se despliega el de mejor VALIDACIÓN
-                if mejor is not None:
-                    del mejor["resultado"]
-                mejor = {"f1_validacion": f1_validacion, "resultado": resultado, "probabilidades_prueba": probabilidades_prueba}
-            else:
-                del resultado
-            torch.cuda.empty_cache()
-        resultado = mejor["resultado"]
         nombre_modelo = NOMBRE_MODELO_POR_FAMILIA[familia]
-        torch.save(resultado["modelo"].state_dict(), directorio_modelos / f"{nombre_modelo}.pt")
-        with open(directorio_modelos / f"{nombre_modelo}.json", "w", encoding="utf-8") as archivo:
-            json.dump({"familia": familia, "hiperparametros": resultado["hiperparametros"], "semilla": resultado["semilla"], "clases": clases,
-                       "mejor_epoca": resultado["mejor_epoca"], "historial": resultado["historial"],
-                       "numero_parametros_entrenables": resultado["numero_parametros_entrenables"]}, archivo, ensure_ascii=False, indent=2)
-        probabilidades_por_modelo[nombre_modelo] = mejor["probabilidades_prueba"]
+        archivo_puntos_semillas = directorio_puntos / f"semillas_{familia}.jsonl"
+        hiperparametros_finales_json = json.dumps(hiperparametros_finales, ensure_ascii=False, sort_keys=True)
+        semillas_guardadas = {registro["semilla"]: registro for registro in leer_registros_jsonl(archivo_puntos_semillas)
+                              if registro["hiperparametros_json"] == hiperparametros_finales_json}
+        mejor_semilla = None  # (f1 de validación, semilla); se despliega el modelo de mejor VALIDACIÓN, nunca el de mejor prueba
+        for semilla in lista_de_semillas_independientes(numero_semillas, configuracion["corridas_independientes"]["semilla_base"]):
+            guardado = semillas_guardadas.get(semilla)
+            if guardado is not None:
+                registro_semilla = guardado
+                print(f"  [{familia}] semilla {semilla}: F1 macro validación={guardado['f1_macro_validacion']:.3f}  "
+                      f"prueba: F1 macro={guardado['prueba_f1_macro']:.3f}  (reanudada)")
+            else:
+                resultado = entrenar(datos, familia, hiperparametros_finales, semilla, configuracion)
+                probabilidades_prueba = predecir_probabilidades(resultado["modelo"], datos["prueba"]["imagenes"])
+                f1_validacion = f1_macro_validacion(resultado["modelo"], datos)
+                metricas_prueba = metricas_clasificacion(etiquetas_prueba, probabilidades_prueba, clases)
+                np.save(directorio_puntos / f"probabilidades_prueba_{familia}_semilla_{semilla}.npy", probabilidades_prueba)
+                registro_semilla = {"familia": familia, "semilla": semilla, "f1_macro_validacion": f1_validacion, "mejor_epoca": resultado["mejor_epoca"],
+                                    "segundos_entrenamiento": resultado["segundos_entrenamiento"],
+                                    "numero_parametros_entrenables": resultado["numero_parametros_entrenables"],
+                                    "prueba_exactitud": metricas_prueba["exactitud"], "prueba_f1_macro": metricas_prueba["f1_macro"],
+                                    "hiperparametros_json": hiperparametros_finales_json}
+                print(f"  [{familia}] semilla {semilla}: F1 macro validación={f1_validacion:.3f}  prueba: exactitud={metricas_prueba['exactitud']:.3f} "
+                      f"F1 macro={metricas_prueba['f1_macro']:.3f}  ({resultado['segundos_entrenamiento']:.0f} s)")
+                # Si supera a todas las semillas anteriores en validación, se guarda ya como modelo desplegado
+                # (antes de escribir el registro, para que un corte no deje un registro sin su modelo).
+                mejor_validacion_previa = max((r["f1_macro_validacion"] for r in semillas_guardadas.values()), default=-1.0)
+                if f1_validacion > mejor_validacion_previa:
+                    guardar_modelo_desplegado(resultado, clases, directorio_modelos, nombre_modelo)
+                agregar_registro_jsonl(archivo_puntos_semillas, registro_semilla)
+                semillas_guardadas[semilla] = registro_semilla
+                del resultado
+                torch.cuda.empty_cache()
+            registros_semillas.append({clave: valor for clave, valor in registro_semilla.items() if clave not in ("hiperparametros_json", "numero_parametros_entrenables")})
+            if mejor_semilla is None or registro_semilla["f1_macro_validacion"] > mejor_semilla[0]:
+                mejor_semilla = (registro_semilla["f1_macro_validacion"], semilla)
+        registro_mejor = semillas_guardadas[mejor_semilla[1]]
+        probabilidades_por_modelo[nombre_modelo] = np.load(directorio_puntos / f"probabilidades_prueba_{familia}_semilla_{mejor_semilla[1]}.npy")
+        segundos_busqueda = sum(registro["segundos_entrenamiento"] for registro in registros_busqueda)
+        segundos_semillas = sum(semillas_guardadas[s]["segundos_entrenamiento"] for s in semillas_guardadas)
         registros_presupuesto.append({"modelo": nombre_modelo, "configuraciones_probadas": max(len(registros_busqueda), 1),
-                                      "corridas_con_semillas": numero_semillas, "segundos_computo": time.perf_counter() - inicio_familia,
-                                      "numero_parametros_entrenables": resultado["numero_parametros_entrenables"],
-                                      "f1_macro_validacion": mejor["f1_validacion"], "hiperparametros": resultado["hiperparametros"]})
+                                      "corridas_con_semillas": numero_semillas, "segundos_computo": segundos_busqueda + segundos_semillas,
+                                      "numero_parametros_entrenables": registro_mejor["numero_parametros_entrenables"],
+                                      "f1_macro_validacion": registro_mejor["f1_macro_validacion"], "semilla_desplegada": mejor_semilla[1],
+                                      "hiperparametros": hiperparametros_finales})
 
     print("== 5. Evaluación en prueba ==")
     filas_metricas, filas_por_clase = [], []

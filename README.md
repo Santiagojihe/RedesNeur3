@@ -37,9 +37,13 @@ Los datos procesados y los modelos entrenados están en el repositorio: **nada d
 | Módulo 1, completo (24 configuraciones por familia + 30 semillas) | `python -m modulo1_demanda.ejecutar_experimento` | ~15 min (GPU) |
 | Módulo 1, preguntas de negocio y figuras | `python -m modulo1_demanda.preguntas_negocio_y_figuras` | < 1 min |
 | Módulo 2, demostración | `python -m modulo2_conduccion.ejecutar_experimento --modo demostracion` | ~45 s (GPU) |
-| Módulo 2, completo | `python -m modulo2_conduccion.ejecutar_experimento` | varias horas (GPU) |
+| Módulo 2, completo | `python -m modulo2_conduccion.ejecutar_experimento` | ~4 h (GPU) |
 | Módulo 2, figuras (Grad-CAM, matriz de confusión, umbrales) | `python -m modulo2_conduccion.figuras_resultados_imagenes` | < 1 min |
 | Aplicación web | `streamlit run aplicacion_web/aplicacion.py` | — |
+
+**Reanudación del módulo 2.** La corrida completa guarda cada configuración de la búsqueda y cada semilla en
+`resultados/modulo2/completo/puntos_de_control/`; si se interrumpe, basta relanzar el mismo comando y continúa donde
+iba (se descartan solos si cambia la configuración). `--reiniciar` obliga a empezar de cero.
 
 Los scripts de figuras aceptan `--modo demostracion`; en ese caso escriben en `resultados/moduloN/figuras/demostracion/` y
 `resultados/moduloN/tablas/demostracion/`, sin tocar las salidas del modo completo. La aplicación usa los modelos

@@ -7,3 +7,5 @@ datos/crudos/
 datos/procesados/modulo2/cache_imagenes_256_uint8.*
 resultados/*/registro_*.txt
 .streamlit/secrets.toml
+# Puntos de control de la corrida larga del módulo 2 (se regeneran)
+resultados/modulo2/completo/puntos_de_control/
